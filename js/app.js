@@ -6,11 +6,10 @@
    una ruta que no empareja cae en LA PRIMERA REGISTRADA, que es la
    portada. Por eso el orden de registro importa.
 
-   Lo nuevo: no hay barra lateral sino una CABECERA CORRIDA de libro (la
-   marca, el capítulo en cursiva, las secciones en versalitas) y un ÍNDICE
-   que se abre sobre la página, con puntos guía, como el de un libro. Y
-   el tema día/noche: sin tocar nada manda el sistema; el botón lo fija
-   hasta recargar.
+   Lo nuevo: no hay barra lateral sino una CABECERA (la marca, el capítulo
+   en curso, las secciones como pestañas del póster) y un ÍNDICE que se
+   abre sobre la página, con puntos guía. Y el tema: oscuro siempre, como
+   las otras dos páginas; el botón fija la versión clara hasta recargar.
 
    Nada se guarda: ni almacenamiento del navegador ni cookies. Lo único
    que sobrevive a una recarga es el hash (el cronómetro de los
@@ -41,11 +40,9 @@ const vista = () => document.getElementById('view');
 
 /* ------------------------------------------------------------ tema */
 
+/* Oscuro siempre, como integracion-i2 e integracion-i3; el botón fija la versión clara. */
 function temaActual() {
-  const fijo = document.documentElement.getAttribute('data-tema');
-  if (fijo) return fijo;
-  const mm = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
-  return mm && mm.matches ? 'noche' : 'dia';
+  return document.documentElement.getAttribute('data-tema') || 'noche';
 }
 
 function pintarBotonTema() {
@@ -53,7 +50,7 @@ function pintarBotonTema() {
   if (!b) return;
   const noche = temaActual() === 'noche';
   b.innerHTML = noche ? icono('sol') : icono('luna');
-  b.setAttribute('aria-label', noche ? 'Cambiar a modo día' : 'Cambiar a modo noche');
+  b.setAttribute('aria-label', noche ? 'Cambiar a la versión clara' : 'Cambiar a la versión oscura');
 }
 
 function cambiarTema() {
@@ -182,9 +179,6 @@ function arrancar() {
   });
   window.addEventListener('keydown', atajos);
 
-  /* Si el sistema cambia de tema y el lector no fijó uno, el botón se entera. */
-  const mm = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
-  if (mm && mm.addEventListener) mm.addEventListener('change', pintarBotonTema);
 
   activarPrevias();
   router.onCambio(marcarActiva);

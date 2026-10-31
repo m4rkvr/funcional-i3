@@ -2,7 +2,7 @@
    views/plan.js — el plan de la guía, como página de almanaque
 
    Los once días del calendario (Parte 0 de la guía) y el de la prueba.
-   El de hoy va rodeado en burdeos; los que ya pasaron, en gris. Debajo,
+   El de hoy va rodeado en verde; los que ya pasaron, en gris. Debajo,
    qué hacer si uno se atrasa y cómo se corrige un simulacro.
    ============================================================ */
 

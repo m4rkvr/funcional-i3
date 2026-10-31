@@ -10,7 +10,7 @@
    movimiento).
 
    Las figuras NO son del apunte: salen siempre como «Nota de estudio ·
-   Visualización», en la tinta azul de lo que añadimos nosotros.
+   Visualización», en el azul de lo que añadimos nosotros.
    ============================================================ */
 
 import { md, mdInline } from '../math.js';

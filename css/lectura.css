@@ -1,15 +1,18 @@
 /* ============================================================
    lectura.css — la materia: el índice y el lector de capítulos
 
-   El lector es una página de libro con margen: el texto a la izquierda,
-   en una columna de ~68 caracteres, y las notas de estudio a la derecha,
-   en tinta azul, a la altura del bloque que comentan. Bajo 1100 px el
-   margen se mete en el texto, debajo de su bloque.
+   El lector tiene margen: el texto a la izquierda, en una columna de ~75
+   caracteres, y las notas de estudio a la derecha, en azul, a la altura
+   del bloque que comentan. Bajo 1100 px el margen se mete en el texto,
+   debajo de su bloque.
 
-   Los resultados no van en cajas pesadas: un filete vertical a la
-   izquierda (doble y dorado en los teoremas, simple en el resto, azul en
-   los extras, que son nuestros), el rótulo en versalitas burdeos y la
-   ficha Hip. / Tesis / Símb. de los formularios del usuario.
+   Tres pieles, una por procedencia, como en integracion-i3:
+     · DEFINICIÓN     panel verde macizo, texto oscuro;
+     · RESULTADO      fondo elevado y filete fino; los teoremas, además,
+                      con las esquinas en «L» del póster;
+     · EXTRA (H1–H9)  azul: es nuestro, no del apunte.
+   El rótulo va en mono mayúscula y la ficha Hip. / Tesis / Símb. es la de
+   los formularios del usuario.
    ============================================================ */
 
 /* ------------------------------------------------------------ el índice */
@@ -17,78 +20,78 @@
 .materia-ix { max-width: 60rem; }
 .ix-caps { list-style: none; margin: 0 auto; padding: 0; max-width: 54rem; }
 .ix-cap { padding: 1.1rem 0 1rem; border-bottom: 1px solid var(--filete-2); }
-.ix-cap:first-child { border-top: 1px solid var(--filete-oro); }
-.ix-cap-enlace { display: flex; align-items: baseline; gap: 1rem; color: var(--tinta); }
-.ix-cap-enlace:hover .ix-cap-tit { color: var(--burdeos); }
+.ix-cap:first-child { border-top: 1px solid var(--linea); }
+.ix-cap-enlace { display: flex; align-items: baseline; gap: 1rem; color: var(--crema); }
+.ix-cap-enlace:hover .ix-cap-tit { color: var(--verde); }
 .ix-romano {
-  font-family: var(--f-display);
-  font-style: italic;
-  color: var(--oro);
-  font-size: 2.3rem;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  color: var(--verde);
+  font-size: 1.7rem;
   line-height: 1;
   min-width: 3.2rem;
   text-align: right;
 }
 .ix-cap-txt { display: flex; flex-direction: column; min-width: 0; flex: 0 1 auto; }
 .ix-cap-tit { font-size: 1.42rem; line-height: 1.22; transition: color .2s; }
-.ix-cap-bajada { color: var(--tinta-2); font-style: italic; font-size: 1rem; line-height: 1.4; margin-top: .15rem; }
+.ix-cap-bajada { color: var(--crema-2); font-style: normal; font-size: 1rem; line-height: 1.4; margin-top: .15rem; }
 .ix-guia { flex: 1 1 2rem; border-bottom: 1px dotted var(--filete); transform: translateY(-.4em); min-width: 1.5rem; }
-.ix-pag { color: var(--tinta-3); white-space: nowrap; font-variant-numeric: lining-nums; font-size: .95rem; }
+.ix-pag { color: var(--crema-3); white-space: nowrap; font-variant-numeric: lining-nums; font-size: .95rem; }
 .ix-cap-refs { margin: .55rem 0 0 4.2rem; }
 
 .ix-bloque { max-width: 54rem; margin: 0 auto; }
-.ix-texto { color: var(--tinta-2); max-width: var(--medida); margin-bottom: 1.1rem; }
+.ix-texto { color: var(--crema-2); max-width: var(--medida); margin-bottom: 1.1rem; }
 .cambios ul { margin: 0; padding-left: 1.2rem; }
-.cambios li { margin-bottom: .45rem; color: var(--tinta); }
-.cambios li::marker { color: var(--oro); }
+.cambios li { margin-bottom: .45rem; color: var(--crema); }
+.cambios li::marker { color: var(--menta); }
 
 .notacion { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.4rem; margin: 0; }
 .notacion-fila { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: .9rem; padding: .42rem 0; border-bottom: 1px solid var(--filete-2); align-items: baseline; }
-.notacion-fila dt { color: var(--burdeos); }
-.notacion-fila dd { margin: 0; color: var(--tinta-2); font-size: .97rem; }
+.notacion-fila dt { color: var(--verde); }
+.notacion-fila dd { margin: 0; color: var(--crema-2); font-size: .97rem; }
 
 /* El mapa de dependencias. */
 .mapa-wrap { overflow-x: auto; margin: .4rem -.5rem 0; padding: .5rem; }
 .mapa { width: 100%; min-width: 820px; height: auto; display: block; }
-.mapa-flecha { fill: none; stroke: var(--tinta-3); stroke-width: 1; opacity: .75; transition: opacity .2s, stroke .2s, stroke-width .2s; }
-.mapa-punta { fill: var(--tinta-3); }
-.mapa-nodo rect { fill: var(--papel-hoja); stroke: var(--oro); stroke-width: 1.1; transition: fill .2s, opacity .2s; }
+.mapa-flecha { fill: none; stroke: var(--crema-3); stroke-width: 1; opacity: .75; transition: opacity .2s, stroke .2s, stroke-width .2s; }
+.mapa-punta { fill: var(--crema-3); }
+.mapa-nodo rect { fill: var(--hoja); stroke: var(--menta); stroke-width: 1.1; transition: fill .2s, opacity .2s; }
 .mapa-nodo { transition: opacity .2s; }
-.mapa-nodo.tipo-cor rect { stroke: var(--burdeos); }
+.mapa-nodo.tipo-cor rect { stroke: var(--verde); }
 .mapa-nodo.tipo-extra rect { stroke: var(--azul); stroke-dasharray: 3 2; }
-.mapa-nodo.tipo-fuera rect { stroke: var(--tinta-3); stroke-dasharray: 2 3; fill: transparent; }
-.mapa-rot { font-family: var(--f-texto); font-size: 13px; font-variant-caps: all-small-caps; letter-spacing: .05em; fill: var(--burdeos); }
-.mapa-nodo.tipo-res .mapa-rot { fill: var(--oro-texto); }
+.mapa-nodo.tipo-fuera rect { stroke: var(--crema-3); stroke-dasharray: 2 3; fill: transparent; }
+.mapa-rot { font-family: var(--f-mono); font-size: 10.1px; letter-spacing: .12em; fill: var(--verde); text-transform: uppercase; }
+.mapa-nodo.tipo-res .mapa-rot { fill: var(--menta-texto); }
 .mapa-nodo.tipo-extra .mapa-rot { fill: var(--azul); }
-.mapa-nodo.tipo-fuera .mapa-rot { fill: var(--tinta-2); }
-.mapa-nom { font-family: var(--f-texto); font-size: 11.5px; font-style: italic; fill: var(--tinta-2); }
-.mapa-enlace:hover rect, .mapa-enlace:focus rect { fill: var(--oro-velo); }
+.mapa-nodo.tipo-fuera .mapa-rot { fill: var(--crema-2); }
+.mapa-nom { font-family: var(--f-texto); font-size: 11.5px; font-style: normal; fill: var(--crema-2); }
+.mapa-enlace:hover rect, .mapa-enlace:focus rect { fill: var(--menta-velo); }
 .mapa.con-foco .mapa-flecha { opacity: .12; }
-.mapa.con-foco .mapa-flecha.activa { opacity: 1; stroke: var(--burdeos); stroke-width: 1.7; }
+.mapa.con-foco .mapa-flecha.activa { opacity: 1; stroke: var(--verde); stroke-width: 1.7; }
 .mapa.con-foco .mapa-nodo { opacity: .35; }
 .mapa.con-foco .mapa-nodo.activa { opacity: 1; }
-.mapa-ley { font-size: .92rem; color: var(--tinta-3); margin-top: .5rem; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; }
-.mapa-ley-c { display: inline-block; width: 1.4rem; height: .7rem; border: 1.2px solid var(--oro); border-radius: 2px; margin-left: .5rem; }
-.mapa-ley-c.tipo-cor { border-color: var(--burdeos); }
+.mapa-ley { font-size: .92rem; color: var(--crema-3); margin-top: .5rem; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; }
+.mapa-ley-c { display: inline-block; width: 1.4rem; height: .7rem; border: 1.2px solid var(--menta); border-radius: 2px; margin-left: .5rem; }
+.mapa-ley-c.tipo-cor { border-color: var(--verde); }
 .mapa-ley-c.tipo-extra { border-color: var(--azul); border-style: dashed; }
-.mapa-ley-c.tipo-fuera { border-color: var(--tinta-3); border-style: dotted; }
+.mapa-ley-c.tipo-fuera { border-color: var(--crema-3); border-style: dotted; }
 
 /* ------------------------------------------------------------ el capítulo */
 
 .capitulo { max-width: calc(var(--medida) + var(--hueco) + var(--margen)); margin: 0 auto; }
 
 .cap-cab { max-width: var(--medida); margin: 1.2rem 0 2.8rem; position: relative; }
-.cap-vineta { color: var(--oro); width: 150px; margin-bottom: .6rem; }
+.cap-vineta { color: var(--menta); width: 150px; margin-bottom: .6rem; }
 .vineta { width: 100%; height: auto; display: block; overflow: visible; }
 .vineta .traza { animation: trazar 2s cubic-bezier(.4, .1, .2, 1) both; }
 .vin-tenue { opacity: .55; }
-.vin-recta { stroke: var(--burdeos); }
+.vin-recta { stroke: var(--verde); }
 .vin-eje { opacity: .35; }
-.vin-p { fill: var(--burdeos); stroke: none; }
-.vin-t { font-family: var(--f-texto); font-style: italic; font-size: 15px; fill: var(--oro-texto); stroke: none; }
+.vin-p { fill: var(--verde); stroke: none; }
+.vin-t { font-family: var(--f-texto); font-style: normal; font-size: 15px; fill: var(--menta-texto); stroke: none; }
 .vin-chica { font-size: 12px; }
-.cap-miga { display: block; color: var(--oro-texto); margin-bottom: .35rem; }
-.cap-miga:hover { color: var(--burdeos); }
+.cap-miga { display: block; color: var(--menta-texto); margin-bottom: .35rem; }
+.cap-miga:hover { color: var(--verde); }
 .cap-titulo {
   font-family: var(--f-display);
   font-weight: 400;
@@ -96,8 +99,8 @@
   line-height: 1.05;
   letter-spacing: -.005em;
 }
-.cap-bajada { color: var(--tinta-2); font-style: italic; margin-top: .7rem; font-size: 1.1rem; }
-.cap-toc { margin-top: 1.2rem; padding-top: .8rem; border-top: 1px solid var(--filete-oro); }
+.cap-bajada { color: var(--crema-2); font-style: normal; margin-top: .7rem; font-size: 1.1rem; }
+.cap-toc { margin-top: 1.2rem; padding-top: .8rem; border-top: 1px solid var(--linea); }
 
 /* La página con margen: dos columnas, el margen a la altura de su bloque. */
 .cuerpo {
@@ -113,16 +116,7 @@
 .parrafo p + p, .parrafo ul, .parrafo ol { margin-top: .6em; }
 .parrafo ul, .parrafo ol { padding-left: 1.25rem; margin-bottom: 0; }
 .parrafo li + li { margin-top: .3rem; }
-.parrafo li::marker { color: var(--oro); }
-.capitular > p:first-child::first-letter {
-  float: left;
-  font-family: var(--f-display);
-  font-weight: 500;
-  font-size: 3.9em;
-  line-height: .82;
-  padding: .06em .12em 0 0;
-  color: var(--burdeos);
-}
+.parrafo li::marker { color: var(--menta); }
 
 h2.sub {
   margin-top: 1.4rem;
@@ -133,59 +127,78 @@ h2.sub {
   display: flex;
   align-items: baseline;
   gap: .6rem;
-  color: var(--tinta);
+  color: var(--crema);
 }
-.sub-floron { color: var(--oro); font-family: var(--f-texto); font-size: 1.15rem; }
+.sub-floron { flex: none; width: .55rem; height: .55rem; background: var(--verde); transform: translateY(-.12em); }
 
 /* ------------------------------------------------------------ un resultado */
 
 .res {
   position: relative;
-  padding: .15rem 0 .2rem 1.25rem;
-  border-left: 1.5px solid var(--oro);
+  padding: 1rem 1.2rem 1.05rem;
+  background: var(--noche-2);
+  border: 1px solid var(--filete);
 }
-.res.k-teorema { border-left: 4px double var(--oro); padding-left: 1.15rem; }
-.res.k-corolario { border-left-color: color-mix(in srgb, var(--burdeos) 70%, transparent); border-left-width: 1px; }
-.res.k-definicion { border-left: none; padding: .9rem 1.2rem 1rem; background: var(--papel-2); border-radius: var(--radio); }
-.res.k-extra { border-left: 1.5px solid var(--azul); }
+/* Las esquinas en «L» del póster: solo los teoremas. */
+.res.k-teorema { border-color: var(--linea); }
+.res.k-teorema::before, .res.k-teorema::after {
+  content: ''; position: absolute; width: 22px; height: 22px; pointer-events: none;
+}
+.res.k-teorema::before { top: -1px; left: -1px; border-top: var(--filete-ancho) solid var(--verde); border-left: var(--filete-ancho) solid var(--verde); }
+.res.k-teorema::after { bottom: -1px; right: -1px; border-bottom: var(--filete-ancho) solid var(--verde); border-right: var(--filete-ancho) solid var(--verde); }
+.res.k-extra { background: var(--azul-velo); border: none; border-left: 2px solid var(--azul); }
+
+/* DEFINICIÓN: el panel macizo. Todo lo de adentro, en el oscuro del panel. */
+.res.k-definicion { background: var(--panel); border: none; color: var(--sobre-panel); }
+.res.k-definicion .res-rot, .res.k-definicion .res-nombre, .res.k-definicion .ficha-fila dt,
+.res.k-definicion a, .res.k-definicion a:hover { color: var(--sobre-panel); }
+.res.k-definicion .res-fuente { color: color-mix(in srgb, var(--sobre-panel) 70%, transparent); }
+.res.k-definicion a.xref { border-bottom-color: color-mix(in srgb, var(--sobre-panel) 50%, transparent); font-weight: 600; }
+.res.k-definicion a.xref:hover { background: rgba(4, 20, 12, .1); }
+.res.k-definicion .ficha-sim { background: rgba(4, 20, 12, .1); }
+.res.k-definicion .demo-tit, .res.k-definicion .demo-origen, .res.k-definicion .demo-n,
+.res.k-definicion .demo-flecha { color: var(--sobre-panel); }
 
 .res-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .65rem; margin-bottom: .55rem; }
 .res-rot {
-  font-variant-caps: all-small-caps;
   font-variant-numeric: lining-nums;
-  letter-spacing: .085em;
+  letter-spacing: .12em;
   font-weight: 600;
-  font-size: 1.12rem;
-  color: var(--burdeos);
+  font-size: .87rem;
+  color: var(--verde);
+  font-family: var(--f-mono);
+  text-transform: uppercase;
 }
-a.res-rot:hover { color: var(--burdeos-2); }
+a.res-rot:hover { color: var(--verde-2); }
 .k-extra .res-rot { color: var(--azul); }
-.res-nombre { font-size: 1.12rem; font-style: italic; font-weight: 400; color: var(--tinta); }
-.res-hot { color: var(--oro); display: inline-flex; font-size: 1rem; transform: translateY(.1em); }
-.res-fuente { margin-left: auto; font-size: .9rem; font-style: italic; color: var(--tinta-3); }
+.res-nombre { font-size: 1.12rem; font-style: normal; font-weight: 400; color: var(--crema); }
+.res-hot { color: var(--menta); display: inline-flex; font-size: 1rem; transform: translateY(.1em); }
+.res-fuente { margin-left: auto; font-size: .9rem; font-style: normal; color: var(--crema-3); }
 
 .ficha { margin: 0; }
 .ficha-fila { display: grid; grid-template-columns: 3.7rem minmax(0, 1fr); column-gap: .9rem; padding: .18rem 0; }
 .ficha-fila dt {
-  font-variant-caps: all-small-caps;
-  letter-spacing: .07em;
+  letter-spacing: .12em;
   font-weight: 500;
-  color: var(--burdeos);
+  color: var(--verde);
   padding-top: .02rem;
+  font-family: var(--f-mono);
+  text-transform: uppercase;
+  font-size: .78em;
 }
 .k-extra .ficha-fila dt { color: var(--azul); }
 .ficha-fila dd { margin: 0; min-width: 0; }
-.ficha-sim { background: var(--oro-velo); margin: .3rem 0 0 -.55rem; padding: .32rem .55rem .36rem; border-radius: 2px; }
+.ficha-sim { background: var(--menta-velo); margin: .3rem 0 0 -.55rem; padding: .32rem .55rem .36rem; border-radius: 2px; }
 .res-def p + p { margin-top: .5rem; }
 
 .res-ojo {
   margin-top: .65rem;
   padding: .5rem .8rem .55rem;
-  border-left: 2px solid var(--bermellon);
-  background: var(--bermellon-velo);
+  border-left: 2px solid var(--alerta);
+  background: var(--alerta-velo);
   font-size: .97rem;
 }
-.res-ojo .etq { color: var(--bermellon); display: block; }
+.res-ojo .etq { color: var(--alerta); display: block; }
 
 /* ------------------------------------------------------------ demostraciones */
 
@@ -201,13 +214,13 @@ a.res-rot:hover { color: var(--burdeos-2); }
   user-select: none;
 }
 .demo-sum::-webkit-details-marker { display: none; }
-.demo-flecha { width: .82em; height: .82em; color: var(--oro-texto); transition: transform .25s ease; transform: translateY(.06em); }
+.demo-flecha { width: .82em; height: .82em; color: var(--menta-texto); transition: transform .25s ease; transform: translateY(.06em); }
 details[open] > summary .demo-flecha { transform: translateY(.06em) rotate(90deg); }
-.demo-tit { font-variant-caps: all-small-caps; letter-spacing: .085em; color: var(--tinta-2); font-weight: 500; }
-.demo-sum:hover .demo-tit { color: var(--burdeos); }
-.demo-origen { font-style: italic; color: var(--tinta-3); font-size: .93rem; }
+.demo-tit { letter-spacing: .12em; color: var(--crema-2); font-weight: 500; font-family: var(--f-mono); text-transform: uppercase; font-size: .78em; }
+.demo-sum:hover .demo-tit { color: var(--verde); }
+.demo-origen { font-style: normal; color: var(--crema-3); font-size: .93rem; }
 .demo-origen.es-nuestra { color: var(--azul); }
-.demo-n { margin-left: auto; color: var(--tinta-3); font-size: .9rem; font-variant-numeric: lining-nums; }
+.demo-n { margin-left: auto; color: var(--crema-3); font-size: .9rem; font-variant-numeric: lining-nums; }
 
 .pasos { list-style: none; counter-reset: paso; margin: .5rem 0 0; padding: 0; }
 .paso {
@@ -224,11 +237,9 @@ details[open] > summary .demo-flecha { transform: translateY(.06em) rotate(90deg
   position: absolute;
   left: .15rem;
   top: .34rem;
-  font-family: var(--f-display);
-  font-style: italic;
-  font-size: 1.05rem;
-  color: var(--oro-texto);
-  font-variant-numeric: oldstyle-nums;
+  font-family: var(--f-mono);
+  font-size: .82rem;
+  color: var(--menta-texto);
 }
 .paso-md { min-width: 0; }
 .paso-md p + p { margin-top: .4rem; }
@@ -237,8 +248,8 @@ details[open] > summary .demo-flecha { transform: translateY(.06em) rotate(90deg
   justify-self: end;
   max-width: 12rem;
   text-align: right;
-  font-style: italic;
-  color: var(--tinta-2);
+  font-style: normal;
+  color: var(--crema-2);
   font-size: .9rem;
   line-height: 1.35;
   padding-bottom: .1rem;
@@ -248,7 +259,7 @@ details[open] > summary .demo-flecha { transform: translateY(.06em) rotate(90deg
   display: block;
   text-align: right;
   font-size: .6rem;
-  color: var(--tinta-2);
+  color: var(--crema-2);
   padding-top: .2rem;
   border-top: 1px solid var(--filete-2);
 }
@@ -260,15 +271,16 @@ details[open] > summary .demo-flecha { transform: translateY(.06em) rotate(90deg
 .nota-m p + p { margin-top: .35rem; }
 .nota-m-etq {
   display: block;
-  font-variant-caps: all-small-caps;
-  letter-spacing: .09em;
+  letter-spacing: .12em;
   font-weight: 500;
-  font-size: .98rem;
+  font-size: .76rem;
   margin-bottom: .1rem;
   color: var(--azul);
+  font-family: var(--f-mono);
+  text-transform: uppercase;
 }
-.nota-m.tono-trampa .nota-m-etq, .nota-m.tono-trampa { color: var(--bermellon); }
-.nota-m.tono-conway, .nota-m.tono-conway .nota-m-etq { color: var(--tinta-2); }
+.nota-m.tono-trampa .nota-m-etq, .nota-m.tono-trampa { color: var(--alerta); }
+.nota-m.tono-conway, .nota-m.tono-conway .nota-m-etq { color: var(--crema-2); }
 .nota-m ul, .nota-m ol { padding-left: 1rem; margin: .3rem 0 0; }
 
 /* ------------------------------------------------------------ ejercicios dentro de la materia */
@@ -277,14 +289,14 @@ details[open] > summary .demo-flecha { transform: translateY(.06em) rotate(90deg
   border: 1px solid var(--filete);
   border-radius: var(--radio);
   padding: .95rem 1.15rem 1rem;
-  background: var(--papel-hoja);
+  background: var(--hoja);
 }
 .ej-materia-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .7rem; margin-bottom: .45rem; }
-.ej-materia-rot { font-variant-caps: all-small-caps; letter-spacing: .08em; font-weight: 600; color: var(--azul); font-variant-numeric: lining-nums; }
-.ej-materia-alias { font-weight: 400; color: var(--tinta-3); }
-.ej-materia-tit { font-size: 1.08rem; font-style: italic; font-weight: 400; }
+.ej-materia-rot { letter-spacing: .12em; font-weight: 600; color: var(--azul); font-variant-numeric: lining-nums; font-family: var(--f-mono); text-transform: uppercase; font-size: .78em; }
+.ej-materia-alias { font-weight: 400; color: var(--crema-3); }
+.ej-materia-tit { font-size: 1.08rem; font-style: normal; font-weight: 400; }
 .ej-materia-md { font-size: .98rem; }
-.ej-materia-ir { display: inline-block; margin-top: .55rem; font-style: italic; }
+.ej-materia-ir { display: inline-block; margin-top: .55rem; font-style: normal; }
 
 /* ------------------------------------------------------------ notas, erratas, tablas */
 
@@ -292,47 +304,49 @@ details[open] > summary .demo-flecha { transform: translateY(.06em) rotate(90deg
   border-left: 2px solid var(--azul);
   background: var(--azul-velo);
   padding: .65rem 1rem .75rem;
-  color: var(--tinta);
+  color: var(--crema);
   border-radius: 0 var(--radio) var(--radio) 0;
 }
-.nota-etq { display: block; font-variant-caps: all-small-caps; letter-spacing: .09em; color: var(--azul); margin-bottom: .2rem; font-weight: 500; }
+.nota-etq { display: block; letter-spacing: .12em; color: var(--azul); margin-bottom: .2rem; font-weight: 500; font-family: var(--f-mono); text-transform: uppercase; font-size: .78em; }
 .nota.tono-trampa { border-left-style: dashed; }
-.nota.tono-conway { border-left-color: var(--tinta-3); background: var(--papel-2); }
-.nota.tono-conway .nota-etq { color: var(--tinta-2); }
+.nota.tono-conway { border-left-color: var(--crema-3); background: var(--noche-2); }
+.nota.tono-conway .nota-etq { color: var(--crema-2); }
 
-.errata { border-left: 2px solid var(--bermellon); background: var(--bermellon-velo); padding: .7rem 1rem .8rem; }
-.errata .etq { color: var(--bermellon); display: block; margin-bottom: .3rem; }
+.errata { border-left: 2px solid var(--alerta); background: var(--alerta-velo); padding: .7rem 1rem .8rem; }
+.errata .etq { color: var(--alerta); display: block; margin-bottom: .3rem; }
 
 .tabla-wrap { overflow-x: auto; }
-.tabla-tit { font-variant-caps: all-small-caps; letter-spacing: .08em; color: var(--oro-texto); margin-bottom: .3rem; }
+.tabla-tit { letter-spacing: .12em; color: var(--menta-texto); margin-bottom: .3rem; font-family: var(--f-mono); text-transform: uppercase; font-size: .78em; }
 .tabla { border-collapse: collapse; width: 100%; font-size: .95rem; font-variant-numeric: lining-nums; }
 .tabla th {
   text-align: left;
   font-weight: 500;
-  font-variant-caps: all-small-caps;
-  letter-spacing: .07em;
-  color: var(--burdeos);
-  border-top: 1.5px solid var(--tinta);
-  border-bottom: 1px solid var(--tinta);
+  letter-spacing: .12em;
+  color: var(--verde);
+  border-top: 1.5px solid var(--crema);
+  border-bottom: 1px solid var(--crema);
   padding: .35rem .6rem;
   vertical-align: bottom;
+  font-family: var(--f-mono);
+  text-transform: uppercase;
+  font-size: .78em;
 }
 .tabla td { padding: .38rem .6rem; border-bottom: 1px solid var(--filete-2); vertical-align: top; }
-.tabla tbody tr:last-child td { border-bottom: 1.5px solid var(--tinta); }
+.tabla tbody tr:last-child td { border-bottom: 1.5px solid var(--crema); }
 
 /* ------------------------------------------------------------ al pie del capítulo */
 
 .cap-usan { max-width: var(--medida); margin-top: 3rem; }
 .cap-usan-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: .5rem .9rem; }
-.cap-usan-item { display: flex; flex-direction: column; padding: .55rem .8rem; border: 1px solid var(--filete-2); border-radius: var(--radio); color: var(--tinta); }
-.cap-usan-item:hover { border-color: var(--filete-oro); background: var(--oro-velo); color: var(--tinta); }
-.cap-usan-rot { font-variant-caps: all-small-caps; letter-spacing: .07em; color: var(--azul); font-variant-numeric: lining-nums; }
+.cap-usan-item { display: flex; flex-direction: column; padding: .55rem .8rem; border: 1px solid var(--filete-2); border-radius: var(--radio); color: var(--crema); }
+.cap-usan-item:hover { border-color: var(--linea); background: var(--menta-velo); color: var(--crema); }
+.cap-usan-rot { letter-spacing: .12em; color: var(--azul); font-variant-numeric: lining-nums; font-family: var(--f-mono); text-transform: uppercase; font-size: .78em; }
 .cap-usan-tit { font-size: .97rem; line-height: 1.35; }
 
-.cap-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 3.2rem; max-width: var(--medida); border-top: 1px solid var(--filete-oro); padding-top: 1.2rem; }
-.cap-nav-a { display: flex; flex-direction: column; color: var(--tinta); }
+.cap-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 3.2rem; max-width: var(--medida); border-top: 1px solid var(--linea); padding-top: 1.2rem; }
+.cap-nav-a { display: flex; flex-direction: column; color: var(--crema); }
 .cap-nav-a.sig { text-align: right; }
-.cap-nav-a:hover .cap-nav-tit { color: var(--burdeos); }
+.cap-nav-a:hover .cap-nav-tit { color: var(--verde); }
 .cap-nav-tit { font-family: var(--f-display); font-size: 1.3rem; line-height: 1.2; transition: color .2s; }
 
 /* ------------------------------------------------------------ pantallas angostas */

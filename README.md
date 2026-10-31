@@ -16,10 +16,11 @@ verdadero o falso; la **fe de erratas** del apunte y el **plan** día a día.
 privado, `m4rkvr/funcional-i3`; cómo se publicó y cómo comprobarlo:
 `DESPLIEGUE.md`.
 
-Hermana de `integracion-i3` e `integracion-i2`: la misma arquitectura (HTML +
-CSS + módulos ES, router por hash, contenido como datos, nada se guarda) con
-otra piel, **«Edición de lujo»**: un libro de matemáticas de edición fina,
-anotado a mano. Una sola versión (aquí no hay Duna).
+Hermana de `integracion-i3` (en violeta) e `integracion-i2` (en naranja): la
+misma arquitectura (HTML + CSS + módulos ES, router por hash, contenido como
+datos, nada se guarda) y la misma piel de **póster de ciencia ficción retro**
+—fondo casi negro con estrellas y grano, Space Grotesk, Space Mono y
+Righteous—, esta vez en **verde**. Una sola versión (aquí no hay Duna).
 
 ```
 ./start.sh                        # sirve en 127.0.0.1:8793 y abre el navegador (NO_ABRIR=1 para no abrirlo)
@@ -91,42 +92,54 @@ Una ruta que no existe cae en la portada (es la primera registrada). La tecla
 
 ### Lo que es del profesor y lo que no
 
-La convención de las otras páginas, adaptada al libro: **lo del profesor va
-en tinta negra; lo nuestro, en tinta azul de pluma**, con su rótulo. El
+La convención de las otras páginas: **lo del profesor va en crema; lo
+nuestro, en azul**, con su rótulo («Nota de estudio»). El
 enunciado y el número de cada resultado son del apunte; la ficha
 Hip. / Tesis / Símb. es una reformulación nuestra; cada demostración dice si
 es **del apunte**, **reordenada** o **nuestra** (el apunte la deja como
 ejercicio). Los extras H1–H9, las ideas, las observaciones, las figuras, los
 desarrollos y los compactos van en azul. Conway se cita con su número. Las
-erratas del apunte van en bermellón, en formato «Dice / Debe decir». Nada del
+erratas del apunte van en rosa, en formato «Dice / Debe decir». Nada del
 profesor ni de Conway va como archivo: los PDF de la biblioteca son los
 nuestros.
 
-### La piel «Edición de lujo»
+### La piel: el póster, en verde
 
-- **Papel y tinta** (`css/tokens.css`): marfil `#F6F1E6`, tinta `#1D1B22`,
-  burdeos `#7B1E2B` (rótulos y enlaces), oro viejo `#A8823C` (filetes,
-  numerales, adornos), azul pluma `#2C4A6E` (lo nuestro) y bermellón
-  `#A3321F` (lo que falla). De noche, papel tinta y oro como acento. Sin
-  atributo manda `prefers-color-scheme`; ☾/☼ fija `html[data-tema]`.
-- **Tipografía**: EB Garamond para el texto, con **versalitas reales** en
-  los rótulos (TEOREMA · HIP. · TESIS) y cifras antiguas en la prosa;
-  Cormorant Garamond en cursiva para los titulares grandes y las
-  capitulares. Ninguna sans-serif. Las fuentes se bajaron **completas** de
-  `github.com/google/fonts` (el CSS de Google Fonts les quita `smcp` y
-  `onum`) y se subconjuntaron con `fontTools` a `vendor/fuentes/`, con su
-  `OFL.txt`. En tablas, relojes y dentro de las figuras van **cifras
-  modernas**: el 1 antiguo de Garamond parece una ı, y «p = 1» se leería
-  mal.
-- **Página de libro**: cabecera corrida (la marca, el capítulo en cursiva,
-  las secciones), un índice con puntos guía, columna de lectura de 37 rem y
-  **columna de margen** desde 1100 px (debajo, las notas pasan bajo su
-  bloque), capitulares, florones ❦ y numerales romanos dorados. El emblema
-  (cuadrado ℓ^∞, círculo ℓ², rombo ℓ¹ y una recta soporte) es el favicon,
-  el ex libris de la portada y el colofón; cada capítulo tiene su viñeta
+La de `integracion-i3`, con su regla: **el adorno vive en los bordes**
+(fondo, cabeceras, portada) **y nunca dentro de la columna de lectura**.
+
+- **Paleta** (`css/tokens.css`): fondo `#0B0F0D` con un resplandor verde y
+  estrellas tenues, grano encima; texto crema `#ECF1EA`; **verde** `#4CD69B`
+  para títulos, rótulos y enlaces; menta `#9BF0C6` para lo que se mueve en
+  una figura; **azul** `#8CC8EA` para lo nuestro y **rosa** `#FF8FAE` para
+  lo que falla. Todo color de texto pasa 4,5:1. Oscuro siempre, como las
+  otras dos; ☼ fija `html[data-tema="dia"]`, una versión clara con la misma
+  tinta sobre papel, hasta recargar.
+- **Tipografía**: **Space Grotesk** para el texto (17 px, interlínea 1,62,
+  con la «a» de `ss01`, como en integración), **Space Mono** en mayúsculas
+  con tracking ancho para las etiquetas del póster (TEOREMA · HIP. · TESIS,
+  pestañas, botones, chips) y **Righteous** para los titulares. Los
+  números romanos van en Space Mono negrita: en Righteous la I es un palo
+  y se lee «|». Sin cursivas (Space Grotesk no las trae): solo `em` y las
+  variables de las figuras. Space Grotesk y Space Mono van recortadas con
+  `fontTools` desde las completas de `github.com/google/fonts` —con
+  flechas y ≤ ≥ ∞ √ ∑ ∫ ⟨⟩ ℓ, que el recorte de integración no traía—;
+  Righteous va completa, porque su nombre es reservado y la licencia no
+  deja usarlo en una versión modificada. Todo con su `OFL.txt`. Lo que
+  ninguna trae (el griego minúsculo, ‖, ∈, ⇒…) sale de la fuente del
+  sistema; las fórmulas las pinta MathJax.
+- **Piezas**: las definiciones en un **panel verde macizo** con texto
+  oscuro; los resultados en cajas elevadas con filete fino, y los teoremas
+  además con las **esquinas en «L»** del póster; los extras H1–H9 en azul.
+  Botones y chips rectos, con filete verde, que se llenan al pasar. La
+  cabecera es una barra de pestañas; la columna de lectura mide 42 rem y la
+  **columna de margen** aparece desde 1100 px (debajo, las notas pasan bajo
+  su bloque). El emblema (cuadrado ℓ^∞, círculo ℓ², rombo ℓ¹ y una recta
+  soporte) es el favicon, la marca de la cabecera y, en la portada, se
+  dibuja a trazo sobre un planeta difuso; cada capítulo tiene su viñeta
   (`js/views/ornamentos.js`, SVG puro).
-- **Movimiento** discreto (fundido al cambiar de vista, el trazo de la
-  viñeta), apagado con `prefers-reduced-motion`.
+- **Movimiento** discreto (fundido al cambiar de vista, el trazo del
+  emblema y las viñetas), apagado con `prefers-reduced-motion`.
 
 ### En el teléfono
 
@@ -152,9 +165,9 @@ Prop 3.1–3.8, Teo 3.4–3.6, Banach–Alaoglu), **IV** espacios reflexivos (Le
 representación de algunos duales (Teo 3.10–3.15 y la tabla resumen). Los
 ejercicios del apunte van en su lugar, con enlace a su desarrollo.
 
-Cada resultado es una caja con su rótulo en versalitas, el nombre en cursiva
-y la fuente en gris; la ficha Hip. / Tesis / Símb. con los rótulos colgados
-(como en los formularios); «Ojo» en bermellón; y la demostración en un
+Cada resultado es una caja con su rótulo en mono verde, el nombre al lado y
+la fuente en gris; la ficha Hip. / Tesis / Símb. con los rótulos colgados
+(como en los formularios); «Ojo» en rosa; y la demostración en un
 `<details>` con pasos numerados y la justificación entre corchetes a la
 derecha. Con un puntero fino, pasar sobre una referencia muestra su
 enunciado en una tarjeta flotante.
@@ -192,9 +205,9 @@ Lema 3.2.A, $\inf_\mu(\|\mu u+e\|-\mu\|u\|)$, no se alcanza en ningún $\mu$
 finito (es la derivada direccional de la norma, el límite $\mu\to\infty$),
 así que se calcula exacto en vez de buscarlo.
 
-**Un color, un papel** (`css/figuras.css`, como un grabado): tinta = el
-objeto que se estudia; burdeos = lo que se calcula; oro = lo que el lector
-mueve; azul = bolas y conjuntos; bermellón = lo que falla.
+**Un color, un papel** (`css/figuras.css`): crema = el objeto que se
+estudia; verde = lo que se calcula; menta = lo que el lector mueve; azul =
+bolas y conjuntos; rosa = lo que falla.
 
 **Añadir una figura**: el módulo con su objeto, registrarlo en
 `viz/figuras.js`, el bloque `{ t: 'fig', fig, id, corto, titulo, uso, md }`

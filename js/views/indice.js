@@ -59,7 +59,7 @@ export function indiceHTML() {
             ${item('#/pronostico', 'P', 'Pronóstico: qué puede preguntar el profe')}
             ${item('#/erratas', 'E', 'Fe de erratas')}
             ${item('#/plan', 'D', 'El plan, día por día')}
-            ${item('#/biblioteca', '❧', 'Biblioteca de PDF')}
+            ${item('#/biblioteca', 'PDF', 'Biblioteca de PDF')}
           </ol>
         </div>
       </div>

@@ -228,7 +228,7 @@ export function vistaSimulacro(host, id, params = {}) {
       <button class="btn lleno sim-entregar" type="button">Entregar</button>
     </div>` : ''}
 
-    ${de(s).map(p => problemaHTML(p, modo)).join('<span class="floron" aria-hidden="true">❦</span>')}
+    ${de(s).map(p => problemaHTML(p, modo)).join('<span class="floron" aria-hidden="true"></span>')}
 
     ${modo === 'entregado' ? autocorreccionHTML(s) : ''}
 

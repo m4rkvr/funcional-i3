@@ -27,7 +27,7 @@ import { icono } from './ornamentos.js';
 
 const BLOQUES = [
   ...SECCIONES.map(s => ({ id: s.num, titulo: `§${s.num} · ${s.corto}`, sub: s.titulo, parte: s.partes[0].id, romano: s.romano })),
-  { id: 'pasadas', titulo: 'Pruebas pasadas', sub: 'Lo de dualidad que ya salió en interrogaciones del curso', romano: '❦' }
+  { id: 'pasadas', titulo: 'Pruebas pasadas', sub: 'Lo de dualidad que ya salió en interrogaciones del curso', romano: 'P' }
 ];
 
 function guiaHTML(g) {

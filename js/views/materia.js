@@ -145,12 +145,12 @@ export function vistaMateria(host) {
     <header class="cab-pagina">
       <span class="etq sobre">Apunte del profesor · §3 · pp. 13–25</span>
       <h1 class="titulo-display">Materia</h1>
-      <p class="bajada">${mdInline(CURSO.alcance)} Cinco capítulos con los ${nRes} resultados numerados del apunte —con su caja Hip. / Tesis / Símb. y su demostración— y ${nExt} extras que se usan en las pruebas. Lo que no es del apunte va en <span class="marca-estudio">tinta azul</span>.</p>
+      <p class="bajada">${mdInline(CURSO.alcance)} Cinco capítulos con los ${nRes} resultados numerados del apunte —con su caja Hip. / Tesis / Símb. y su demostración— y ${nExt} extras que se usan en las pruebas. Lo que no es del apunte va en <span class="marca-estudio">azul</span>.</p>
     </header>
 
     <ol class="ix-caps">${SECCIONES.map(capituloIndiceHTML).join('')}</ol>
 
-    <span class="floron" aria-hidden="true">❦</span>
+    <span class="floron" aria-hidden="true"></span>
 
     <section class="ix-bloque" id="mapa">
       <h2 class="h-seccion"><span class="h-seccion-num">§</span>El mapa de dependencias</h2>
@@ -201,13 +201,7 @@ export function vistaParte(host, id, ancla) {
   const pps = citanA(p, PROBLEMAS);
   titular(`§${sec.num} ${plano(sec.corto)}`, `${sec.romano} · ${plano(sec.titulo)}`);
 
-  /* El primer párrafo del capítulo lleva capitular. */
-  let primero = true;
-  const cuerpo = p.bloques.map((b, k) => {
-    let h = bloqueHTML(b, k);
-    if (primero && b.t === 'p') { h = h.replace('class="parrafo"', 'class="parrafo capitular"'); primero = false; }
-    return h;
-  }).join('');
+  const cuerpo = p.bloques.map((b, k) => bloqueHTML(b, k)).join('');
 
   host.innerHTML = `
   <article class="capitulo">
@@ -225,7 +219,7 @@ export function vistaParte(host, id, ancla) {
     <div class="cuerpo">${cuerpo}</div>
 
     ${ejs.length || pps.length ? `<section class="cap-usan">
-      <h2 class="h-seccion"><span class="h-seccion-num">❧</span>Dónde se usa este capítulo</h2>
+      <h2 class="h-seccion"><span class="h-seccion-num">§</span>Dónde se usa este capítulo</h2>
       <div class="cap-usan-lista">
         ${ejs.map(e => `<a class="cap-usan-item" href="#/ejercicios/${e.id}"><span class="cap-usan-rot">${mdInline(e.rotulo)}</span><span class="cap-usan-tit">${mdInline(e.titulo)}</span></a>`).join('')}
         ${pps.map(q => `<a class="cap-usan-item" href="#/simulacros/${q.id}"><span class="cap-usan-rot">S${q.sim.slice(4)} · P${q.n}</span><span class="cap-usan-tit">${mdInline(q.titulo)}</span></a>`).join('')}

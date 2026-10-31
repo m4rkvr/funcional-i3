@@ -5,12 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dualidad · Funcional I3</title>
 <meta name="description" content="Página de estudio de la Interrogación 3 de Análisis Funcional (MAT2854, prof. Cominetti): el §3 Dualidad del apunte en cinco capítulos, el formulario legal interactivo, los ejercicios desarrollados, seis simulacros con pauta, memoria, Anki, test relámpago y fe de erratas.">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F6F1E6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
-<link rel="preload" href="vendor/fuentes/ebgaramond.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="vendor/fuentes/ebgaramond-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="vendor/fuentes/cormorantgaramond-italic.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0B0F0D">
+<link rel="preload" href="vendor/fuentes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/fuentes/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/fuentes/righteous.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/portada.css">
@@ -22,10 +21,11 @@
 <link rel="stylesheet" href="css/anki.css">
 <link rel="stylesheet" href="css/guia.css">
 <link rel="stylesheet" href="css/figuras.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23F6F1E6'/%3E%3Cg fill='none' stroke='%23A8823C' stroke-width='5'%3E%3Crect x='22' y='22' width='56' height='56'/%3E%3Ccircle cx='50' cy='50' r='28'/%3E%3Cpath d='M50 22L78 50L50 78L22 50Z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230B0F0D'/%3E%3Cg fill='none' stroke='%234CD69B' stroke-width='5'%3E%3Crect x='22' y='22' width='56' height='56'/%3E%3Ccircle cx='50' cy='50' r='28'/%3E%3Cpath d='M50 22L78 50L50 78L22 50Z'/%3E%3C/g%3E%3C/svg%3E">
 </head>
 <body>
 
+<div id="grano" aria-hidden="true"></div>
 <a class="saltar" href="#view">Saltar al contenido</a>
 
 <header id="cabecera">
@@ -43,7 +43,7 @@
     <a href="#/anki" data-pestana="anki">Anki</a>
   </nav>
   <button id="botonIndice" class="cab-boton cab-indice" type="button" aria-expanded="false" aria-controls="indice" title="Índice (i)">Índice</button>
-  <button id="botonTema" class="cab-boton cab-tema" type="button" aria-label="Cambiar a modo noche" title="Día o noche"></button>
+  <button id="botonTema" class="cab-boton cab-tema" type="button" aria-label="Cambiar a la versión clara" title="Oscuro o claro"></button>
 </header>
 
 <div id="indice" class="indice" hidden></div>
@@ -53,7 +53,7 @@
 <footer id="colofon">
   <div class="colofon-in">
     <span id="colofonEmblema"></span>
-    <p class="colofon-txt">Compuesto en EB Garamond y Cormorant Garamond. Lo del apunte del profesor va en tinta; lo que añadimos, en <span class="marca-estudio">tinta azul</span>; las erratas, en bermellón.</p>
+    <p class="colofon-txt">Compuesto en Space Grotesk, Space Mono y Righteous. Lo del apunte del profesor va en crema; lo que añadimos, en <span class="marca-estudio">azul</span>; lo que falla, en rosa.</p>
     <p class="colofon-txt">Nada se guarda en el navegador: lo único que sobrevive a una recarga es la dirección.</p>
   </div>
 </footer>

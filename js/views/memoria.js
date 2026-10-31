@@ -246,7 +246,7 @@ export function vistaGrupo(host, id, ancla) {
 
     <section class="me-sec me-goles">
       <div class="me-goles-cab">
-        <h2 class="h-seccion"><span class="h-seccion-num">❧</span>El gol de cada problema</h2>
+        <h2 class="h-seccion"><span class="h-seccion-num">§</span>El gol de cada problema</h2>
         <button class="btn me-tapar" type="button" aria-pressed="false">Tapar</button>
       </div>
       <p class="me-bajada">Lo mínimo para sacar cada problema solo: qué tener, la jugada y la línea que lo resuelve. Con <b>Tapar</b> quedan solo los títulos, para recitar antes de mirar.</p>

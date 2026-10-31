@@ -5,7 +5,7 @@
    anterior, y las ayudantías), los tres arquetipos de problema con las
    cajas que abre cada uno, el ranking de lo esperable y las trampas que
    cuestan puntos. Es un pronóstico NUESTRO, no del profesor: va en la
-   tinta azul de las notas de estudio.
+   azul de las notas de estudio.
    ============================================================ */
 
 import { md, mdInline, tipografiar } from '../math.js';

@@ -14,10 +14,9 @@
    acercarse; y, a 390 px de ancho con todo lo plegado abierto, que
    ninguna pantalla desborda.
 
-   Y unas cuantas cosas de comportamiento: las fuentes cargan con sus
-   versalitas, el cronómetro de un simulacro sobrevive a una recarga, el
-   frente del Anki no delata la respuesta, el buscador de «Si piden»
-   filtra.
+   Y unas cuantas cosas de comportamiento: las tres fuentes cargan, el
+   cronómetro de un simulacro sobrevive a una recarga, el frente del Anki
+   no delata la respuesta, el buscador de «Si piden» filtra.
 
      node pruebas/navegador.cjs            (o bash pruebas/probar.sh)
      node pruebas/navegador.cjs --rapido   (sin el recorrido a 390 px)
@@ -214,7 +213,7 @@ const RUTAS = [
   await ir('#/');
   const fuentes = await page.evaluate(async () => {
     await document.fonts.ready;
-    return ['16px "EB Garamond"', 'italic 16px "EB Garamond"', 'italic 40px "Cormorant Garamond"'].map(f => document.fonts.check(f));
+    return ['16px "Space Grotesk"', '600 16px "Space Grotesk"', '12px "Space Mono"', '700 12px "Space Mono"', '40px "Righteous"'].map(f => document.fonts.check(f));
   });
   if (fuentes.includes(false)) falla('las fuentes no cargaron: ' + JSON.stringify(fuentes));
 

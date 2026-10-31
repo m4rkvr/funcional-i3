@@ -1,152 +1,139 @@
 /* ============================================================
    tokens.css — la paleta y la tipografía, en un solo sitio
 
-   «Edición de lujo»: un libro de matemáticas de edición fina, anotado a
-   mano. Papel marfil, tinta casi negra, rótulos en burdeos, filetes y
-   adornos en oro viejo. Lo que es del apunte del profesor va en tinta; lo
-   que añadimos nosotros —notas de estudio, figuras, desarrollos— en la
-   tinta AZUL de una pluma, como quien anota el margen de un libro. Lo que
-   falla (una errata, un contraejemplo) en bermellón.
+   La piel de la serie (integracion-i2 en naranja, integracion-i3 en
+   violeta): un póster de ciencia ficción retro. Fondo casi negro con
+   estrellas y grano, texto crema, un acento, y un único azul. Esta lleva
+   VERDE. Lo que es del apunte del profesor va en crema; lo que añadimos
+   nosotros —notas de estudio, figuras, desarrollos— en AZUL. Lo que falla
+   (una errata, un contraejemplo) en rosa de alerta.
 
-   De noche el papel pasa a tinta azul profunda y el oro manda.
+   Cada color tiene UN papel; si hace falta uno nuevo, se discute aquí antes
+   de inventar un hex suelto en otra hoja. Contrastes (WCAG) sobre el fondo:
+   todo color de TEXTO pasa 4,5:1 en los dos temas.
 
-   Cada color tiene UN papel. Contrastes medidos (WCAG) sobre el papel:
-   todo color de TEXTO pasa 4,5:1. El oro claro de día (3,1:1) es solo para
-   filetes, adornos y titulares grandes; para texto chico dorado está
-   --oro-texto.
-
-   El tema: sin atributo manda prefers-color-scheme; el botón de la
-   cabecera fija html[data-tema] hasta recargar (nada se guarda).
+   El tema: oscuro siempre, como las otras dos páginas; el botón ☼ de la
+   cabecera fija html[data-tema="dia"] —una versión clara, la misma tinta
+   sobre papel— hasta recargar (nada se guarda).
    ============================================================ */
 
 @font-face {
-  font-family: 'EB Garamond';
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url(../vendor/fuentes/ebgaramond.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'EB Garamond';
-  font-style: italic;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url(../vendor/fuentes/ebgaramond-italic.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Cormorant Garamond';
+  font-family: 'Space Grotesk';
   font-style: normal;
   font-weight: 300 700;
   font-display: swap;
-  src: url(../vendor/fuentes/cormorantgaramond.woff2) format('woff2');
+  src: url(../vendor/fuentes/space-grotesk.woff2) format('woff2');
 }
 @font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: italic;
-  font-weight: 300 700;
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 400;
   font-display: swap;
-  src: url(../vendor/fuentes/cormorantgaramond-italic.woff2) format('woff2');
+  src: url(../vendor/fuentes/space-mono-400.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../vendor/fuentes/space-mono-700.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Righteous';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../vendor/fuentes/righteous.woff2) format('woff2');
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  /* El papel */
-  --papel:      #F6F1E6;   /* marfil: el fondo */
-  --papel-2:    #EEE6D3;   /* superficies: cajas, fichas */
-  --papel-3:    #E4D9C1;   /* pulsado, filas alternas */
-  --papel-hoja: #FBF8F1;   /* la hoja del compacto y del Anki */
+  /* Fondos */
+  --noche:      #0B0F0D;   /* el negro del póster, con un dejo verde: nunca #000 */
+  --noche-2:    #121915;   /* superficies elevadas: cajas, fichas, la cabecera */
+  --noche-3:    #1A241E;   /* hover, código, filas alternas */
+  --hoja:       #0F1511;   /* la hoja del compacto y del Anki */
 
-  /* La tinta */
-  --tinta:      #1D1B22;   /* cuerpo de texto (15:1) */
-  --tinta-2:    #46404D;   /* texto secundario (8,9:1) */
-  --tinta-3:    #6B6472;   /* pies, metadatos (5,1:1) */
+  /* Texto */
+  --crema:      #ECF1EA;   /* cuerpo (17:1) */
+  --crema-2:    #B5C2B9;   /* secundario (10:1) */
+  --crema-3:    #87958C;   /* pies, metadatos (6:1) */
 
-  /* Los acentos */
-  --burdeos:    #7B1E2B;   /* rótulos, enlaces, numerales de resultado */
-  --burdeos-2:  #96283A;   /* hover */
-  --oro:        #A8823C;   /* filetes, adornos, numerales grandes */
-  --oro-texto:  #7A5A1C;   /* oro para texto chico (5,6:1) */
-  --azul:       #2C4A6E;   /* la pluma: notas de estudio (8:1) */
-  --bermellon:  #A3321F;   /* lo que falla: erratas, contraejemplos */
+  /* El verde y sus parientes */
+  --verde:      #4CD69B;   /* EL acento: títulos, rótulos, enlaces (10:1) */
+  --verde-2:    #9BF0C6;   /* hover */
+  --menta:      #9BF0C6;   /* numerales, adornos y lo que el lector mueve en una figura */
+  --menta-texto:#9BF0C6;
+  --panel:      #43C58E;   /* el panel macizo de las definiciones */
+  --sobre-panel:#04140C;   /* texto sobre ese panel (9:1) */
 
-  /* Velos y filetes */
-  --azul-velo:  rgba(44, 74, 110, .065);
-  --burdeos-velo: rgba(123, 30, 43, .06);
-  --bermellon-velo: rgba(163, 50, 31, .07);
-  --oro-velo:   rgba(168, 130, 60, .10);
-  --filete:     rgba(29, 27, 34, .16);
-  --filete-2:   rgba(29, 27, 34, .09);
-  --filete-oro: rgba(168, 130, 60, .62);
-  --sombra:     0 1px 0 rgba(29, 27, 34, .04), 0 10px 30px -18px rgba(29, 27, 34, .35);
+  /* El único azul: las notas de estudio (lo que no es del profesor) */
+  --azul:       #8CC8EA;   /* (10:1) */
+
+  /* El único cálido: lo que FALLA (una errata, un contraejemplo) */
+  --alerta:     #FF8FAE;   /* (9:1) */
+
+  /* Velos y líneas */
+  --verde-velo:  rgba(76, 214, 155, .07);
+  --menta-velo:  rgba(155, 240, 198, .08);
+  --azul-velo:   rgba(140, 200, 234, .07);
+  --alerta-velo: rgba(255, 143, 174, .08);
+  --linea:       rgba(76, 214, 155, .5);    /* el filete de color: botones, chips, marcos */
+  --filete:      rgba(236, 241, 234, .16);
+  --filete-2:    rgba(236, 241, 234, .08);
+  --sombra:      0 1px 0 rgba(0, 0, 0, .25), 0 16px 36px -22px rgba(0, 0, 0, .9);
+  --estrellas:   .28;                        /* cuánto se ven las estrellas del fondo */
+  --grano:       .06;
 
   /* Tipografía */
-  --f-texto:   'EB Garamond', 'Garamond', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-  --f-display: 'Cormorant Garamond', 'EB Garamond', Garamond, Georgia, serif;
-  --cuerpo:    19px;
-  --interlinea: 1.56;
+  --f-texto:   'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono:    'Space Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --f-display: 'Righteous', 'Space Grotesk', system-ui, sans-serif;
+  --track-etq: .18em;      /* el tracking ancho de las etiquetas del póster */
+  --cuerpo:    17px;
+  --interlinea: 1.62;
 
   /* Medidas */
   --cab-alto:  58px;
-  --medida:    37rem;      /* columna de lectura (~68 caracteres) */
+  --medida:    42rem;      /* columna de lectura (~75 caracteres) */
   --margen:    15.5rem;    /* columna de notas al margen */
   --hueco:     2.75rem;    /* entre la columna y el margen */
   --ancho:     72rem;      /* ancho de las páginas de índice */
-  --radio:     3px;
+  --radio:     0;          /* el póster no redondea: cajas rectas */
+  --filete-ancho: 1.5px;
 }
 
-/* De noche: tinta azul profunda y oro. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-tema="dia"]) {
-    color-scheme: dark;
-    --papel:      #10141D;
-    --papel-2:    #171C28;
-    --papel-3:    #212838;
-    --papel-hoja: #141925;
-    --tinta:      #ECE4D2;
-    --tinta-2:    #C8BFAE;
-    --tinta-3:    #A2998A;
-    --burdeos:    #E3949B;
-    --burdeos-2:  #F0AEB4;
-    --oro:        #D4B26A;
-    --oro-texto:  #D9BC7C;
-    --azul:       #9DBEE3;
-    --bermellon:  #F08F74;
-    --azul-velo:  rgba(157, 190, 227, .07);
-    --burdeos-velo: rgba(227, 148, 155, .07);
-    --bermellon-velo: rgba(240, 143, 116, .08);
-    --oro-velo:   rgba(212, 178, 106, .10);
-    --filete:     rgba(236, 228, 210, .16);
-    --filete-2:   rgba(236, 228, 210, .08);
-    --filete-oro: rgba(212, 178, 106, .5);
-    --sombra:     0 1px 0 rgba(0, 0, 0, .2), 0 14px 34px -20px rgba(0, 0, 0, .8);
-  }
-}
-:root[data-tema="noche"] {
-  color-scheme: dark;
-  --papel:      #10141D;
-  --papel-2:    #171C28;
-  --papel-3:    #212838;
-  --papel-hoja: #141925;
-  --tinta:      #ECE4D2;
-  --tinta-2:    #C8BFAE;
-  --tinta-3:    #A2998A;
-  --burdeos:    #E3949B;
-  --burdeos-2:  #F0AEB4;
-  --oro:        #D4B26A;
-  --oro-texto:  #D9BC7C;
-  --azul:       #9DBEE3;
-  --bermellon:  #F08F74;
-  --azul-velo:  rgba(157, 190, 227, .07);
-  --burdeos-velo: rgba(227, 148, 155, .07);
-  --bermellon-velo: rgba(240, 143, 116, .08);
-  --oro-velo:   rgba(212, 178, 106, .10);
-  --filete:     rgba(236, 228, 210, .16);
-  --filete-2:   rgba(236, 228, 210, .08);
-  --filete-oro: rgba(212, 178, 106, .5);
-  --sombra:     0 1px 0 rgba(0, 0, 0, .2), 0 14px 34px -20px rgba(0, 0, 0, .8);
+/* La versión clara: la misma tinta sobre papel. */
+:root[data-tema="dia"] {
+  color-scheme: light;
+  --noche:      #F3F6F1;
+  --noche-2:    #E9EFE7;
+  --noche-3:    #DCE5DA;
+  --hoja:       #FAFCF9;
+  --crema:      #0F1A14;   /* (16:1) */
+  --crema-2:    #3B4A41;   /* (9:1) */
+  --crema-3:    #56655C;   /* (6:1) */
+  --verde:      #0A7547;   /* (5,8:1) */
+  --verde-2:    #065C37;
+  --menta:      #1B9563;   /* adornos y filetes (3,6:1: no para texto chico) */
+  --menta-texto:#0A6B42;
+  --panel:      #3DBB85;
+  --sobre-panel:#04140C;
+  --azul:       #1C5A88;   /* (7:1) */
+  --alerta:     #B8204A;   /* (6:1) */
+  --verde-velo:  rgba(10, 117, 71, .07);
+  --menta-velo:  rgba(27, 149, 99, .09);
+  --azul-velo:   rgba(28, 90, 136, .07);
+  --alerta-velo: rgba(184, 32, 74, .07);
+  --linea:       rgba(10, 117, 71, .45);
+  --filete:      rgba(15, 26, 20, .16);
+  --filete-2:    rgba(15, 26, 20, .08);
+  --sombra:      0 1px 0 rgba(15, 26, 20, .04), 0 10px 30px -18px rgba(15, 26, 20, .3);
+  --estrellas:   0;
+  --grano:       .035;
 }
 
 @media (max-width: 700px) {
-  :root { --cuerpo: 18px; --cab-alto: 52px; }
+  :root { --cuerpo: 16.5px; --cab-alto: 52px; }
 }

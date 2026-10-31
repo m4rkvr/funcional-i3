@@ -4,11 +4,11 @@
    Heredero del de integracion-i3, con la regla que allí se protegía y
    aquí también: lo que dice el apunte del profesor y lo que añadimos
    nosotros no se mezclan.
-     · Tinta: el enunciado (con su número del apunte) y la demostración.
-     · Tinta azul, AL MARGEN: la idea en una frase, las observaciones, las
-       notas de estudio, las figuras. Es nuestro, y lo dice.
-     · Bermellón: el «Ojo» de una hipótesis que el apunte omite (errata
-       corregida) y las erratas.
+     · Crema: el enunciado (con su número del apunte) y la demostración.
+     · Azul, AL MARGEN: la idea en una frase, las observaciones, las notas
+       de estudio, las figuras. Es nuestro, y lo dice.
+     · Rosa de alerta: el «Ojo» de una hipótesis que el apunte omite
+       (errata corregida) y las erratas.
    Cada demostración dice de dónde es: del apunte, reordenada por
    nosotros, o nuestra (cuando el apunte la deja como ejercicio).
 
@@ -131,7 +131,7 @@ export function bloqueHTML(b, i) {
   switch (b.t) {
 
     case 'h':
-      return `<h2 class="sub" id="sub-${i}"><span class="sub-floron" aria-hidden="true">❧</span>${mdInline(b.txt)}</h2>`;
+      return `<h2 class="sub" id="sub-${i}"><span class="sub-floron" aria-hidden="true"></span>${mdInline(b.txt)}</h2>`;
 
     case 'p':
       return `<div class="parrafo">${md(b.md)}</div>`;

@@ -1,16 +1,16 @@
 /* ============================================================
    figuras.css — las visualizaciones interactivas (js/viz/)
 
-   De integracion-i3, re-pintado como un grabado: lienzo de papel, trazos
-   finos, sin brillos. Cada figura es una «Nota de estudio ·
-   Visualización»: lleva el filete azul de lo que añadimos nosotros.
+   De integracion-i3, con su piel de póster: lienzo oscuro, trazos finos.
+   Cada figura es una «Nota de estudio · Visualización»: lleva el filete
+   azul de lo que añadimos nosotros.
 
    Un color, un papel dentro de las figuras:
-     tinta      el objeto que se estudia (la bola, la función, el convexo)
-     burdeos    lo que se calcula con él (la norma, el hiperplano, el ínfimo)
-     oro        lo que el lector mueve (asas, cursor, el paso actual)
-     azul       conjuntos y bolas (regiones, vecindades, la bola dual)
-     bermellón  lo que falla (el contraejemplo, lo que no se alcanza)
+     crema   el objeto que se estudia (la bola, la función, el convexo)
+     verde   lo que se calcula con él (la norma, el hiperplano, el ínfimo)
+     menta   lo que el lector mueve (asas, cursor, el paso actual)
+     azul    conjuntos y bolas (regiones, vecindades, la bola dual)
+     alerta  lo que falla (el contraejemplo, lo que no se alcanza), en rosa
    ============================================================ */
 
 .b-estudio {
@@ -20,16 +20,16 @@
   padding: .85rem 1rem 1rem;
 }
 .b-estudio-cab .etq { color: var(--azul); }
-.b-estudio-tit { font-size: 1.12rem; font-style: italic; margin: .1rem 0 .55rem; color: var(--tinta); }
-.b-fig { --fg-fondo: var(--papel-hoja); margin: 0; }
+.b-estudio-tit { font-size: 1.12rem; font-style: normal; margin: .1rem 0 .55rem; color: var(--crema); }
+.b-fig { --fg-fondo: var(--hoja); margin: 0; }
 .b-estudio.tono-visual { background: color-mix(in srgb, var(--azul-velo) 60%, transparent); }
 
 .fg-escena { min-height: 280px; }
-.fg-espera { margin: 0; font-style: italic; color: var(--tinta-3); }
+.fg-espera { margin: 0; font-style: normal; color: var(--crema-3); }
 
-.b-fig-pie { margin-top: .9rem; font-size: .95rem; color: var(--tinta-2); }
+.b-fig-pie { margin-top: .9rem; font-size: .95rem; color: var(--crema-2); }
 .b-fig-pie p + p { margin-top: .5rem; }
-.b-fig-pie strong { color: var(--tinta); }
+.b-fig-pie strong { color: var(--crema); }
 
 /* ---------------------------------------------------------------- lienzo */
 
@@ -42,44 +42,43 @@
 .fg-svg.fg-arrastrable { cursor: crosshair; }
 .fg-svg.fg-arrastrando { cursor: grabbing; }
 
-/* Cifras modernas en todo lo que es de la figura: el 1 antiguo de Garamond
-   parece una ı, y «p = 1» o «(1,1,1,…)» se leerían mal. */
+/* Cifras alineadas en todo lo que es de la figura («p = 1», «(1,1,1,…)»). */
 .fg-svg text, .fg-lect, .fg-controles { font-variant-numeric: lining-nums; }
 
 .fg-svg text {
   font-family: var(--f-texto);
-  fill: var(--tinta-2);
+  fill: var(--crema-2);
   paint-order: stroke; stroke: var(--fg-fondo); stroke-width: 3px; stroke-linejoin: round;
 }
-.fg-svg .fg-t  { font-size: 13.5px; fill: var(--tinta-2); }
-.fg-svg .fg-tb { font-size: 13.5px; fill: var(--tinta); font-weight: 600; }
-.fg-svg .fg-tk { font-size: 12px; fill: var(--tinta-3); stroke-width: 2px; font-variant-numeric: lining-nums; }
-.fg-svg .fg-ti { font-size: 15px; font-style: italic; fill: var(--tinta); }
-.fg-svg .fg-tv { font-size: 13.5px; fill: var(--burdeos); font-style: italic; }
-.fg-svg .fg-tx { font-size: 13.5px; fill: var(--bermellon); font-style: italic; }
-.fg-svg .fg-ta { font-size: 13.5px; fill: var(--azul); font-style: italic; }
-.fg-svg .fg-to { font-size: 13.5px; fill: var(--oro-texto); font-style: italic; }
+.fg-svg .fg-t  { font-size: 13.5px; fill: var(--crema-2); }
+.fg-svg .fg-tb { font-size: 13.5px; fill: var(--crema); font-weight: 600; }
+.fg-svg .fg-tk { font-size: 12px; fill: var(--crema-3); stroke-width: 2px; font-variant-numeric: lining-nums; }
+.fg-svg .fg-ti { font-size: 15px; font-style: italic; fill: var(--crema); }
+.fg-svg .fg-tv { font-size: 13.5px; fill: var(--verde); font-style: normal; }
+.fg-svg .fg-tx { font-size: 13.5px; fill: var(--alerta); font-style: normal; }
+.fg-svg .fg-ta { font-size: 13.5px; fill: var(--azul); font-style: normal; }
+.fg-svg .fg-to { font-size: 13.5px; fill: var(--menta-texto); font-style: normal; }
 .fg-svg .fg-sub { font-size: .72em; }
 
 /* ejes, rejilla y guías */
-.fg-svg .fg-eje { stroke: var(--tinta-3); stroke-width: 1; fill: none; }
-.fg-svg .fg-eje-fino { stroke: var(--tinta-3); stroke-width: 1; stroke-dasharray: 2 3; opacity: .75; }
-.fg-svg .fg-rej { stroke: var(--tinta); stroke-opacity: .07; stroke-width: 1; }
-.fg-svg .fg-g { stroke: var(--tinta-3); stroke-width: 1; stroke-dasharray: 4 4; fill: none; }
-.fg-svg .fg-gv { stroke: var(--burdeos); stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+.fg-svg .fg-eje { stroke: var(--crema-3); stroke-width: 1; fill: none; }
+.fg-svg .fg-eje-fino { stroke: var(--crema-3); stroke-width: 1; stroke-dasharray: 2 3; opacity: .75; }
+.fg-svg .fg-rej { stroke: var(--crema); stroke-opacity: .07; stroke-width: 1; }
+.fg-svg .fg-g { stroke: var(--crema-3); stroke-width: 1; stroke-dasharray: 4 4; fill: none; }
+.fg-svg .fg-gv { stroke: var(--verde); stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
 .fg-svg .fg-ga { stroke: var(--azul); stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
-.fg-svg .fg-gl { stroke: var(--oro); stroke-width: 1.4; stroke-dasharray: 5 4; fill: none; }
-.fg-svg .fg-rayo { stroke: var(--oro); stroke-width: 1; opacity: .55; fill: none; }
+.fg-svg .fg-gl { stroke: var(--menta); stroke-width: 1.4; stroke-dasharray: 5 4; fill: none; }
+.fg-svg .fg-rayo { stroke: var(--menta); stroke-width: 1; opacity: .55; fill: none; }
 
 /* trazos: uno por papel */
 .fg-svg .fg-c1, .fg-svg .fg-c2, .fg-svg .fg-c3, .fg-svg .fg-c4, .fg-svg .fg-c5 {
   fill: none; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round;
 }
-.fg-svg .fg-c1 { stroke: var(--tinta); }
-.fg-svg .fg-c2 { stroke: var(--burdeos); stroke-width: 2.2; }
-.fg-svg .fg-c3 { stroke: var(--oro); stroke-width: 2; }
+.fg-svg .fg-c1 { stroke: var(--crema); }
+.fg-svg .fg-c2 { stroke: var(--verde); stroke-width: 2.2; }
+.fg-svg .fg-c3 { stroke: var(--menta); stroke-width: 2; }
 .fg-svg .fg-c4 { stroke: var(--azul); }
-.fg-svg .fg-c5 { stroke: var(--bermellon); }
+.fg-svg .fg-c5 { stroke: var(--alerta); }
 .fg-svg .fg-fino { stroke-width: 1.1; }
 .fg-svg .fg-grueso { stroke-width: 3; }
 .fg-svg .fg-punteado { stroke-dasharray: 5 4; }
@@ -87,32 +86,32 @@
 
 /* áreas */
 .fg-svg .fg-a1, .fg-svg .fg-a2, .fg-svg .fg-a3, .fg-svg .fg-a4, .fg-svg .fg-a5 { stroke: none; }
-.fg-svg .fg-a1 { fill: var(--burdeos); fill-opacity: .16; }
+.fg-svg .fg-a1 { fill: var(--verde); fill-opacity: .16; }
 .fg-svg .fg-a2 { fill: var(--azul); fill-opacity: .14; }
-.fg-svg .fg-a3 { fill: var(--oro); fill-opacity: .2; }
-.fg-svg .fg-a4 { fill: var(--tinta); fill-opacity: .06; }
-.fg-svg .fg-a5 { fill: var(--bermellon); fill-opacity: .16; }
-.fg-svg .fg-borde-v { stroke: var(--burdeos); stroke-width: 1.2; }
+.fg-svg .fg-a3 { fill: var(--menta); fill-opacity: .2; }
+.fg-svg .fg-a4 { fill: var(--crema); fill-opacity: .06; }
+.fg-svg .fg-a5 { fill: var(--alerta); fill-opacity: .16; }
+.fg-svg .fg-borde-v { stroke: var(--verde); stroke-width: 1.2; }
 .fg-svg .fg-borde-a { stroke: var(--azul); stroke-width: 1.2; }
-.fg-svg .fg-borde-c { stroke: var(--tinta); stroke-width: 1.2; }
+.fg-svg .fg-borde-c { stroke: var(--crema); stroke-width: 1.2; }
 .fg-svg .fg-marco { fill: none; stroke: var(--filete); stroke-width: 1; }
-.fg-svg .fg-barra-c { fill: var(--tinta); fill-opacity: .75; stroke: none; }
-.fg-svg .fg-barra-v { fill: var(--burdeos); fill-opacity: .7; }
+.fg-svg .fg-barra-c { fill: var(--crema); fill-opacity: .75; stroke: none; }
+.fg-svg .fg-barra-v { fill: var(--verde); fill-opacity: .7; }
 .fg-svg .fg-barra-a { fill: var(--azul); fill-opacity: .7; }
-.fg-svg .fg-barra-x { fill: var(--bermellon); fill-opacity: .75; }
-.fg-svg .fg-barra-act { fill: var(--oro); }
-.fg-svg .fg-barra-tenue { fill: var(--tinta); fill-opacity: .1; }
+.fg-svg .fg-barra-x { fill: var(--alerta); fill-opacity: .75; }
+.fg-svg .fg-barra-act { fill: var(--menta); }
+.fg-svg .fg-barra-tenue { fill: var(--crema); fill-opacity: .1; }
 
 /* puntos y asas */
-.fg-svg .fg-pt { fill: var(--oro); stroke: var(--fg-fondo); stroke-width: 2; }
+.fg-svg .fg-pt { fill: var(--menta); stroke: var(--fg-fondo); stroke-width: 2; }
 .fg-svg .fg-asa { cursor: grab; }
-.fg-svg .fg-anillo { fill: none; stroke: var(--oro); stroke-width: 1.2; opacity: .7; }
-.fg-svg .fg-hueco { fill: var(--fg-fondo); stroke: var(--tinta); stroke-width: 1.6; }
-.fg-svg .fg-lleno { fill: var(--tinta); stroke: var(--fg-fondo); stroke-width: 1.2; }
-.fg-svg .fg-pv { fill: var(--burdeos); stroke: var(--fg-fondo); stroke-width: 1.5; }
+.fg-svg .fg-anillo { fill: none; stroke: var(--menta); stroke-width: 1.2; opacity: .7; }
+.fg-svg .fg-hueco { fill: var(--fg-fondo); stroke: var(--crema); stroke-width: 1.6; }
+.fg-svg .fg-lleno { fill: var(--crema); stroke: var(--fg-fondo); stroke-width: 1.2; }
+.fg-svg .fg-pv { fill: var(--verde); stroke: var(--fg-fondo); stroke-width: 1.5; }
 .fg-svg .fg-pa { fill: var(--azul); stroke: var(--fg-fondo); stroke-width: 1.5; }
-.fg-svg .fg-px { fill: var(--bermellon); stroke: var(--fg-fondo); stroke-width: 1.5; }
-.fg-svg .fg-err { stroke: var(--bermellon); stroke-width: 2.2; stroke-linecap: round; fill: none; }
+.fg-svg .fg-px { fill: var(--alerta); stroke: var(--fg-fondo); stroke-width: 1.5; }
+.fg-svg .fg-err { stroke: var(--alerta); stroke-width: 2.2; stroke-linecap: round; fill: none; }
 
 /* ---------------------------------------------------------------- lecturas */
 
@@ -125,19 +124,19 @@
 .fg-l { margin: 0; min-width: 0; }
 .fg-l dt {
   display: flex; align-items: center; gap: .45rem;
-  font-style: italic;
-  font-size: .92rem; color: var(--tinta-2); line-height: 1.25;
+  font-style: normal;
+  font-size: .92rem; color: var(--crema-2); line-height: 1.25;
 }
-.fg-l dd { margin: .1rem 0 0; font-size: 1.15rem; color: var(--tinta); font-variant-numeric: lining-nums tabular-nums; overflow-wrap: anywhere; }
-.fg-sw { flex: none; display: inline-block; width: 14px; height: 3px; border-radius: 2px; background: var(--tinta-3); }
-.fg-sw-c1 { background: var(--tinta); }
-.fg-sw-v  { background: var(--burdeos); }
-.fg-sw-l  { background: var(--oro); }
+.fg-l dd { margin: .1rem 0 0; font-size: 1.15rem; color: var(--crema); font-variant-numeric: lining-nums tabular-nums; overflow-wrap: anywhere; }
+.fg-sw { flex: none; display: inline-block; width: 14px; height: 3px; border-radius: 2px; background: var(--crema-3); }
+.fg-sw-c1 { background: var(--crema); }
+.fg-sw-v  { background: var(--verde); }
+.fg-sw-l  { background: var(--menta); }
 .fg-sw-a  { background: var(--azul); }
-.fg-sw-x  { background: var(--bermellon); }
+.fg-sw-x  { background: var(--alerta); }
 
 /* La línea de uso: una frase, encima de la figura. */
-.fg-uso { margin: 0 0 .6rem; font-size: .95rem; color: var(--tinta-2); font-style: italic; }
+.fg-uso { margin: 0 0 .6rem; font-size: .95rem; color: var(--crema-2); font-style: normal; }
 
 /* ---------------------------------------------------------------- controles */
 
@@ -149,50 +148,50 @@
 .fg-ctl { display: flex; align-items: center; gap: .55rem; min-width: 0; }
 .fg-ctl-rango { flex: 1 1 240px; }
 .fg-ctl-opc { flex-wrap: wrap; }
-.fg-etq { font-style: italic; color: var(--tinta-2); white-space: nowrap; font-size: .98rem; }
-.fg-valor { flex: none; min-width: 4.4em; text-align: right; color: var(--tinta); font-variant-numeric: lining-nums tabular-nums; }
+.fg-etq { font-style: normal; color: var(--crema-2); white-space: nowrap; font-size: .98rem; }
+.fg-valor { flex: none; min-width: 4.4em; text-align: right; color: var(--crema); font-variant-numeric: lining-nums tabular-nums; }
 
 .fg-rango {
   flex: 1; min-width: 90px; height: 24px; margin: 0; cursor: pointer;
-  -webkit-appearance: none; appearance: none; background: transparent; accent-color: var(--oro);
+  -webkit-appearance: none; appearance: none; background: transparent; accent-color: var(--menta);
 }
-.fg-rango::-webkit-slider-runnable-track { height: 2px; background: var(--filete-oro); border-radius: 2px; }
+.fg-rango::-webkit-slider-runnable-track { height: 2px; background: var(--linea); border-radius: 2px; }
 .fg-rango::-webkit-slider-thumb {
   -webkit-appearance: none; appearance: none;
   width: 15px; height: 15px; margin-top: -6.5px; border-radius: 50%;
-  background: var(--papel-hoja); border: 1.5px solid var(--oro); box-shadow: 0 1px 2px rgba(0, 0, 0, .15);
+  background: var(--hoja); border: 1.5px solid var(--menta); box-shadow: 0 1px 2px rgba(0, 0, 0, .15);
 }
-.fg-rango::-moz-range-track { height: 2px; background: var(--filete-oro); border-radius: 2px; }
-.fg-rango::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--papel-hoja); border: 1.5px solid var(--oro); }
+.fg-rango::-moz-range-track { height: 2px; background: var(--linea); border-radius: 2px; }
+.fg-rango::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--hoja); border: 1.5px solid var(--menta); }
 
 .fg-seg { display: inline-flex; flex-wrap: wrap; }
 .fg-op, .fg-btn {
   font: inherit;
   letter-spacing: .01em; font-size: .95rem;
-  color: var(--tinta-2); background: none; cursor: pointer;
+  color: var(--crema-2); background: none; cursor: pointer;
   border: 1px solid var(--filete); padding: .18rem .7rem .26rem;
   transition: background .15s, color .15s, border-color .15s;
 }
 .fg-op { margin: 0 -1px -1px 0; }
-.fg-op:first-child { border-radius: 999px 0 0 999px; padding-left: .85rem; }
-.fg-op:last-child { border-radius: 0 999px 999px 0; padding-right: .85rem; }
-.fg-op:only-child { border-radius: 999px; }
-.fg-op:hover, .fg-btn:hover { color: var(--burdeos); border-color: var(--filete-oro); }
-.fg-op[aria-pressed="true"] { background: var(--burdeos); border-color: var(--burdeos); color: var(--papel); }
-.fg-btn { border-radius: 999px; }
-.fg-btn.fg-play { border-color: var(--burdeos); color: var(--burdeos); padding: .18rem .95rem .26rem; }
-.fg-btn.fg-play[aria-pressed="true"] { background: var(--burdeos); color: var(--papel); }
+.fg-op:first-child { border-radius: 0; padding-left: .85rem; }
+.fg-op:last-child { border-radius: 0; padding-right: .85rem; }
+.fg-op:only-child { border-radius: 0; }
+.fg-op:hover, .fg-btn:hover { color: var(--verde); border-color: var(--linea); }
+.fg-op[aria-pressed="true"] { background: var(--verde); border-color: var(--verde); color: var(--noche); }
+.fg-btn { border-radius: 0; }
+.fg-btn.fg-play { border-color: var(--verde); color: var(--verde); padding: .18rem .95rem .26rem; }
+.fg-btn.fg-play[aria-pressed="true"] { background: var(--verde); color: var(--noche); }
 .fg-play-ico { display: inline-block; min-width: 1em; font-size: .8em; }
 .fg-reiniciar { padding: .18rem .6rem .26rem; }
 .fg-btn:disabled, .fg-op:disabled { opacity: .4; cursor: not-allowed; }
 
 .fg-int { cursor: pointer; display: inline-flex; align-items: center; gap: .4rem; }
-.fg-int input { accent-color: var(--burdeos); width: 15px; height: 15px; margin: 0; cursor: pointer; }
-.fg-int-txt { font-style: italic; color: var(--tinta-2); }
-.fg-int:hover .fg-int-txt { color: var(--burdeos); }
+.fg-int input { accent-color: var(--verde); width: 15px; height: 15px; margin: 0; cursor: pointer; }
+.fg-int-txt { font-style: normal; color: var(--crema-2); }
+.fg-int:hover .fg-int-txt { color: var(--verde); }
 
 .fg-op:focus-visible, .fg-btn:focus-visible, .fg-rango:focus-visible, .fg-int input:focus-visible {
-  outline: 2px solid var(--oro); outline-offset: 2px;
+  outline: 2px solid var(--menta); outline-offset: 2px;
 }
 
 @media (max-width: 560px) {

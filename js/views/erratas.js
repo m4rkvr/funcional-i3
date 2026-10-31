@@ -24,7 +24,7 @@ export function vistaErratas(host, ancla) {
     <header class="cab-pagina">
       <span class="etq sobre">Apunte del profesor · §3</span>
       <h1 class="titulo-display">Fe de erratas</h1>
-      <p class="bajada">Cuatro enunciados que el apunte da mal —si se citan tal cual en la prueba, se cita algo falso— y cinco erratas de imprenta. En la materia y en el formulario los enunciados ya van corregidos, con su «Ojo» en bermellón.</p>
+      <p class="bajada">Cuatro enunciados que el apunte da mal —si se citan tal cual en la prueba, se cita algo falso— y cinco erratas de imprenta. En la materia y en el formulario los enunciados ya van corregidos, con su «Ojo» en rosa.</p>
     </header>
 
     <ol class="fe">
@@ -41,7 +41,7 @@ export function vistaErratas(host, ancla) {
       </li>`).join('')}
     </ol>
 
-    <span class="floron" aria-hidden="true">❦</span>
+    <span class="floron" aria-hidden="true"></span>
 
     <section id="tipograficas">
       <h2 class="h-seccion"><span class="h-seccion-num">§</span>Erratas de imprenta</h2>

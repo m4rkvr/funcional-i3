@@ -1,7 +1,7 @@
 /* ============================================================
    views/portada.js — la portadilla
 
-   Como la de un libro: el curso en versalitas, «Dualidad» grande, la
+   Un póster: el curso en mono espaciada, «DUALIDAD» grande, la
    fecha de la prueba, el emblema (que se dibuja a trazo al llegar) y, en
    vez de un índice de capítulos, las puertas de la página con puntos guía.
    Encima de las puertas, lo que más se usa un día cualquiera: cuántos días

@@ -2,15 +2,15 @@
    views/ornamentos.js — el emblema, las viñetas y los iconos
 
    Todo es SVG puro (cadenas), en `currentColor`: el color lo pone el CSS
-   (oro, normalmente) y sirve igual de día y de noche.
+   (el verde, normalmente) y sirve igual en las dos versiones.
 
    El EMBLEMA es un ex libris: las tres bolas unitarias de R² superpuestas
    —el cuadrado de ℓ^∞, el círculo de ℓ², el rombo de ℓ¹— y una recta que
    sostiene al círculo. ℓ¹ y ℓ^∞ son duales entre sí y ℓ² es su propio
    dual: la dualidad entera en un dibujo de bolsillo.
 
-   Los iconos de la interfaz (☾ ☼ ★ ✓ ▸) se dibujan aquí porque EB
-   Garamond no los trae: con un glifo de otra fuente desentonarían.
+   Los iconos de la interfaz (☾ ☼ ★ ✓ ▸) se dibujan aquí porque Space
+   Grotesk no los trae: con un glifo de otra fuente desentonarían.
    ============================================================ */
 
 const f = x => String(Math.round(x * 100) / 100);
@@ -64,9 +64,9 @@ export function emblema(clase = '', anillo = false, leyenda = 'ANÁLISIS FUNCION
   </svg>`;
 }
 
-/** El favicon: el emblema chico, en oro sobre marfil, como data URI. */
+/** El favicon: el emblema chico, en verde sobre el negro del póster, como data URI. */
 export function faviconURI() {
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23F6F1E6'/><g fill='none' stroke='%23A8823C' stroke-width='5'><rect x='22' y='22' width='56' height='56'/><circle cx='50' cy='50' r='28'/><path d='M50 22L78 50L50 78L22 50Z'/></g></svg>`;
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230B0F0D'/><g fill='none' stroke='%234CD69B' stroke-width='5'><rect x='22' y='22' width='56' height='56'/><circle cx='50' cy='50' r='28'/><path d='M50 22L78 50L50 78L22 50Z'/></g></svg>`;
   return 'data:image/svg+xml,' + svg.replace(/</g, '%3C').replace(/>/g, '%3E');
 }
 
