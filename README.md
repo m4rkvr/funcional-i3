@@ -1,17 +1,305 @@
 # Funcional · I3 — Dualidad
 
 Página de estudio para la **Interrogación 3** de Análisis Funcional
-(MAT2854/255I, prof. Roberto Cominetti, 2026-2): solo el **§3 Dualidad** del
-apunte del profesor. Misma arquitectura que `integracion-i3` e `integracion-i2`
-(HTML + CSS + módulos ES, router por hash, contenido como datos, MathJax y
-fuentes dentro de `vendor/`, nada se guarda en el navegador), con otra piel:
-**«Edición de lujo»** — marfil, tinta, burdeos y oro viejo; EB Garamond con
-versalitas reales; notas al margen en tinta azul; modo noche.
+(MAT2854/255I, prof. Roberto Cominetti, 2026-2), que es **solo el §3
+Dualidad** del apunte del profesor y se rinde el **martes 10 de noviembre de
+2026**. Trae la materia completa en cinco capítulos (los **43 enunciados**
+del §3, **50 demostraciones** plegadas, los extras H1–H9 y el Lema 3.2.A),
+con **11 visualizaciones interactivas**; el **formulario legal** de seis
+planas, que se puede tapar para recitar; **20 ejercicios** con su desarrollo
+y su versión compacta; **6 simulacros** con cronómetro y pauta; una sección
+de **memoria** que junta los 38 ejercicios y problemas por jugada; un
+**Anki**; el **pronóstico** de la prueba; un **test relámpago** de 26
+verdadero o falso; la **fe de erratas** del apunte y el **plan** día a día.
+
+**En línea:** <https://funcional-i3.pages.dev>. El código vive en un repo
+privado, `m4rkvr/funcional-i3`; cómo se publicó y cómo comprobarlo:
+`DESPLIEGUE.md`.
+
+Hermana de `integracion-i3` e `integracion-i2`: la misma arquitectura (HTML +
+CSS + módulos ES, router por hash, contenido como datos, nada se guarda) con
+otra piel, **«Edición de lujo»**: un libro de matemáticas de edición fina,
+anotado a mano. Una sola versión (aquí no hay Duna).
 
 ```
-./start.sh                       # sirve en 127.0.0.1:8793 y abre el navegador
-bash pruebas/probar.sh           # las pruebas
-bash build.sh                    # deja en dist/ lo que se publicaría
+./start.sh                        # sirve en 127.0.0.1:8793 y abre el navegador (NO_ABRIR=1 para no abrirlo)
+bash pruebas/probar.sh            # las cuatro suites (la del navegador tarda ~1,5 min)
+bash build.sh                     # deja en dist/ exactamente lo que se publica
+# con start.sh corriendo:
+#   http://127.0.0.1:8793/pruebas/galeria.html            todas las figuras sueltas
+#   http://127.0.0.1:8793/pruebas/galeria.html?f=extension&w=390
 ```
 
-(En construcción: el README completo llega con la última etapa.)
+Hace falta servirla por HTTP: con `file://` los módulos ES fallan por CORS.
+
+## Qué hay
+
+| Pantalla | Hash | |
+|---|---|---|
+| Portada | `#/` | La portadilla: cuenta regresiva, «Hoy, según el plan» y las puertas |
+| Materia | `#/materia` | Los capítulos I–V (= §3.1–§3.5), la notación y el **mapa de dependencias** (23 resultados, 26 flechas; al pasar sobre uno se iluminan sus flechas) |
+| Un capítulo | `#/materia/3-2` | El lector, con notas al margen; `#/materia/3-2/teo-3.2` baja a un resultado y `#/materia/3-2/fig-extension` a una figura |
+| Un resultado | `#/ref/cor-3.4` | Redirige a su capítulo, esté donde esté |
+| Formulario | `#/formulario`, `#/formulario/cor-3.4` | El legal de seis planas: cajas, consecuencias, «Solo ★», «Tapar», el buscador **Si piden → usa** y el método de 5 pasos |
+| Ejercicios | `#/ejercicios`, `#/ejercicios/ej-3.1.4` | Por sección, con la capa guiada, el desarrollo y el compacto plegados |
+| Simulacros | `#/simulacros`, `#/simulacros/sim-3`, `#/simulacros/sim-3-p2` | Tapas de cuadernillo; **modo prueba** con reloj de 2 h |
+| Memoria | `#/memoria`, `#/memoria/B`, `#/memoria/B/ej-ej-3.2.1` | Método, las 7 jugadas, los goles, el mapa ejercicio × herramienta |
+| Anki | `#/anki`, `#/anki/teoremas`, `#/anki/ejercicios` | Teoremas (rótulo → qué dice) y enunciados (→ de dónde es) |
+| Pronóstico | `#/pronostico` | Qué va a preguntar: evidencia, 3 arquetipos, ranking, 10 trampas |
+| Relámpago | `#/relampago` | 26 V/F con reloj de 20 min, 12 demostraciones de memoria, checklist |
+| Erratas | `#/erratas` | Fe de erratas del apunte: «Dice / Debe decir» |
+| Plan | `#/plan` | Almanaque del vie 30-oct al mar 10-nov (la prueba), con hoy marcado |
+| Biblioteca | `#/biblioteca` | Los 4 PDF de `interr_3/`: el apunte mejorado, los dos formularios y la guía con los simulacros |
+
+Una ruta que no existe cae en la portada (es la primera registrada). La tecla
+`i` abre el índice (salvo en el Anki, que usa el teclado); Escape lo cierra.
+
+## Cómo está hecho
+
+- **Sin build, sin dependencias, sin backend.** HTML + CSS + módulos ES.
+  MathJax 3.2.2 (`tex-svg`) y las fuentes van dentro de `vendor/`: nada se
+  pide a un CDN.
+- **Nada se guarda.** Ni cuentas, ni `localStorage`, ni cookies: lo único
+  que sobrevive a una recarga es el hash. Por eso el reloj de un simulacro
+  vive en la dirección (`?t0=<epoch>`; «Entregar» lo cambia por `?fin=<s>`),
+  y el tema elegido con ☾/☼ dura hasta recargar. `probar_modulos.py` lo
+  vigila.
+- **El contenido son datos**, en `content/`: `enunciados.js` (los 43
+  enunciados, fuente única que leen la materia y el formulario, como `\SetR`
+  y `\GetR` en el LaTeX), `materia/s31…s35.js`, `formulario.js`,
+  `ejercicios.js`, `simulacros.js`, `guia.js` (pronóstico, relámpago,
+  demostraciones, checklist), `memoria.js`, `erratas.js`, `plan.js`,
+  `intro.js` (notación y mapa) y `curso.js`. Markdown mínimo con
+  `$…$`/`$$…$$`; `[[cor-3.4|texto]]` enlaza a un resultado,
+  `[[ej:ej-3.1.4|texto]]` a un ejercicio, `[[sim:sim-3-p2|texto]]` a un
+  problema y `[[caja:h1|texto]]` a una caja del formulario (con su plana y
+  columna); una línea que termina en `␣\` se parte ahí.
+- **De dónde sale.** Todo se escribió primero en LaTeX en `../interr_3/`
+  (apunte mejorado, formularios, guía, simulacros y pautas). Se convirtió
+  **una vez** con `herramientas/tex2js.py` (lector de macros con conteo de
+  llaves y una tabla de colisiones por archivo: `\Extra`, `\Idea`, `\Sol`,
+  `Dem` significan cosas distintas en el apunte, el formulario y la guía) y
+  se curó a mano. Desde entonces **los `.js` son la fuente**: si algo se
+  corrige, se corrige ahí.
+- `js/router.js`, `js/views/comun.js`, `js/viz/motor.js` y `js/viz/util.js`
+  son **copias** de los de `integracion-i3`. `js/math.js` también, con los
+  enlaces nuevos, el `<span class="nw">` que pega una fórmula a su
+  puntuación y `ajustarAnchas()` (más abajo), documentados en su cabecera.
+- Las macros de `notacion_I3.tex` (`\nm`, `\nmd`, `\dual`, `\wto`, `\wsto`,
+  `\Adh`, `\spn`, `\iso`…) están en el bloque de MathJax de `index.html`, y
+  la prueba de contenido usa la misma lista.
+
+### Lo que es del profesor y lo que no
+
+La convención de las otras páginas, adaptada al libro: **lo del profesor va
+en tinta negra; lo nuestro, en tinta azul de pluma**, con su rótulo. El
+enunciado y el número de cada resultado son del apunte; la ficha
+Hip. / Tesis / Símb. es una reformulación nuestra; cada demostración dice si
+es **del apunte**, **reordenada** o **nuestra** (el apunte la deja como
+ejercicio). Los extras H1–H9, las ideas, las observaciones, las figuras, los
+desarrollos y los compactos van en azul. Conway se cita con su número. Las
+erratas del apunte van en bermellón, en formato «Dice / Debe decir». Nada del
+profesor ni de Conway va como archivo: los PDF de la biblioteca son los
+nuestros.
+
+### La piel «Edición de lujo»
+
+- **Papel y tinta** (`css/tokens.css`): marfil `#F6F1E6`, tinta `#1D1B22`,
+  burdeos `#7B1E2B` (rótulos y enlaces), oro viejo `#A8823C` (filetes,
+  numerales, adornos), azul pluma `#2C4A6E` (lo nuestro) y bermellón
+  `#A3321F` (lo que falla). De noche, papel tinta y oro como acento. Sin
+  atributo manda `prefers-color-scheme`; ☾/☼ fija `html[data-tema]`.
+- **Tipografía**: EB Garamond para el texto, con **versalitas reales** en
+  los rótulos (TEOREMA · HIP. · TESIS) y cifras antiguas en la prosa;
+  Cormorant Garamond en cursiva para los titulares grandes y las
+  capitulares. Ninguna sans-serif. Las fuentes se bajaron **completas** de
+  `github.com/google/fonts` (el CSS de Google Fonts les quita `smcp` y
+  `onum`) y se subconjuntaron con `fontTools` a `vendor/fuentes/`, con su
+  `OFL.txt`. En tablas, relojes y dentro de las figuras van **cifras
+  modernas**: el 1 antiguo de Garamond parece una ı, y «p = 1» se leería
+  mal.
+- **Página de libro**: cabecera corrida (la marca, el capítulo en cursiva,
+  las secciones), un índice con puntos guía, columna de lectura de 37 rem y
+  **columna de margen** desde 1100 px (debajo, las notas pasan bajo su
+  bloque), capitulares, florones ❦ y numerales romanos dorados. El emblema
+  (cuadrado ℓ^∞, círculo ℓ², rombo ℓ¹ y una recta soporte) es el favicon,
+  el ex libris de la portada y el colofón; cada capítulo tiene su viñeta
+  (`js/views/ornamentos.js`, SVG puro).
+- **Movimiento** discreto (fundido al cambiar de vista, el trazo de la
+  viñeta), apagado con `prefers-reduced-motion`.
+
+### En el teléfono
+
+MathJax 3 no parte líneas, así que una fórmula en línea más ancha que su
+columna se saldría de la página. `ajustarAnchas()` (en `math.js`) mide cada
+una contra la caja que la contiene —subiendo por los padres inline, como el
+`<span class="nw">`, cuyo `clientWidth` es 0— y a esas, y solo a esas, las
+pasa a bloque con desplazamiento propio; se vuelve a medir al cambiar el
+ancho. Las de display ya lo traen. Dos trampas más, que la prueba del
+navegador caza: la copia MathML oculta de cada fórmula contaba en el ancho
+de la página (va con `max-width: 100%`), y una grilla de una columna
+implícita crece con la fórmula más ancha (van con `minmax(0, 1fr)` y las
+`auto-fill` con `minmax(min(Xrem, 100%), 1fr)`).
+
+## La materia
+
+Cinco capítulos, I–V = §3.1–§3.5 del apunte: **I** el espacio dual de un
+espacio normado (Def 3.1, Teo 3.1, el bidual, la receta de normas duales y
+su tabla), **II** Hahn–Banach y sus consecuencias (Lema 3.2.A, Teo 3.2, Cor
+3.1–3.9, Lema de Minkowski, Teo 3.3), **III** topologías débiles (Def 3.3,
+Prop 3.1–3.8, Teo 3.4–3.6, Banach–Alaoglu), **IV** espacios reflexivos (Lema
+3.2–3.4, Goldstine, Teo 3.8–3.9, Milman–Pettis, Prop 3.9–3.10) y **V** la
+representación de algunos duales (Teo 3.10–3.15 y la tabla resumen). Los
+ejercicios del apunte van en su lugar, con enlace a su desarrollo.
+
+Cada resultado es una caja con su rótulo en versalitas, el nombre en cursiva
+y la fuente en gris; la ficha Hip. / Tesis / Símb. con los rótulos colgados
+(como en los formularios); «Ojo» en bermellón; y la demostración en un
+`<details>` con pasos numerados y la justificación entre corchetes a la
+derecha. Con un puntero fino, pasar sobre una referencia muestra su
+enunciado en una tarjeta flotante.
+
+## Las visualizaciones (`js/viz/`)
+
+Cada figura es una «Nota de estudio · Visualización», va justo después del
+resultado que ilustra y se monta cuando está a una pantalla de distancia
+(`montarFiguras`, con IntersectionObserver). Las que tienen animación se
+reproducen solas una vez al verlas enteras y se detienen si se toca un
+control o salen de pantalla.
+
+| Módulo | Figura (`id`) | Qué enseña |
+|---|---|---|
+| `normas.js` | `bolas-duales` | $B_p$, $B_q$ y el punto normante de $c$: $\|c\|_q=\max_{B_p}\langle c,x\rangle$ (Teo 3.11, Cor 3.2) |
+| | `extension` | Las extensiones de igual norma son una cara de la bola dual: únicas en $\ell^2$, un segmento en $\ell^1$ (Y un eje) y en $\ell^\infty$ (Y la diagonal); el intervalo del Lema 3.2.A |
+| | `distancia-dual` | $\operatorname{dist}(x_0,Y)$ como mínimo primal y como máximo dual (Cor 3.4, H1) |
+| | `unif-convexo` | El módulo de convexidad $\delta(\varepsilon)$ de $B_p$: exacto en $p=2$, nulo en $p=1,\infty$ (H9, Teo 3.9) |
+| `convexos.js` | `minkowski` | El funcional de Minkowski de un convexo, sus niveles y la cota $\|x\|/r$ |
+| | `separacion` | Punto y convexo, dos convexos (banda del ancho de la distancia) y dónde falla (Cor 3.7–3.9) |
+| `sucesiones.js` | `nucleos` | $\int_0^1\sin(n\pi t)x\to0$ con norma $2/\pi$; $\int_0^1nt^{n-1}x\to x(1)$ con $\|\psi_n-\delta_1\|_*=2$ (Ej 3.1.4) |
+| | `tn` | $t^n$: acotada y con límite puntual discontinuo, así que ninguna subsucesión converge débil (H4) |
+| | `mazur` | $e_n$ en $\ell^2$, $\ell^1$ y $c_0$, y las normas de sus promedios: $1/\sqrt N$, $1$, $1/N$ (Prop 3.2) |
+| | `no-alcanza` | Funcionales que no alcanzan su norma: $\sum2^{-i}x_i$ en $c_0$ y $\int_0^{1/2}-\int_{1/2}^1$ en $C[0,1]$ (Teo 3.13) |
+| `vecindad.js` | `vecindad-debil` | En $\mathbb R^3$, la vecindad débil de $k$ funcionales: losa, tubo, caja; contiene un subespacio de dimensión $3-k$ (Prop 3.3) |
+
+**Cómo están hechas.** `viz/motor.js` es el pegamento (controles,
+reproducir, arrastrar, tamaño); cada figura aporta `inicial()`, `controles`
+y un `dibujar(estado, {w, h})` **puro** que devuelve una cadena SVG y las
+lecturas. Se dibuja en píxeles, así que el texto no se encoge en el móvil.
+Los modelos (la norma dual, las extensiones, la galga, el separador, los
+núcleos, el poliedro de la vecindad…) son funciones puras exportadas, y la
+prueba de figuras los coteja con el apunte. Uno con trampa: el ínfimo del
+Lema 3.2.A, $\inf_\mu(\|\mu u+e\|-\mu\|u\|)$, no se alcanza en ningún $\mu$
+finito (es la derivada direccional de la norma, el límite $\mu\to\infty$),
+así que se calcula exacto en vez de buscarlo.
+
+**Un color, un papel** (`css/figuras.css`, como un grabado): tinta = el
+objeto que se estudia; burdeos = lo que se calcula; oro = lo que el lector
+mueve; azul = bolas y conjuntos; bermellón = lo que falla.
+
+**Añadir una figura**: el módulo con su objeto, registrarlo en
+`viz/figuras.js`, el bloque `{ t: 'fig', fig, id, corto, titulo, uso, md }`
+en `content/materia/` y correr las pruebas (la de contenido exige que cada
+figura registrada se use una vez; la de figuras la ejercita entera). La
+galería las muestra sueltas, a un ancho y en los estados que se quiera:
+`galeria.html?f=nucleos&w=390&e=[{"n":12},{"nucleo":"concentra"}]`.
+
+## Formulario, ejercicios y simulacros
+
+**Formulario** (`content/formulario.js`): el legal de seis planas en 57
+grupos —52 cajas con 62 consecuencias, cada una con su «[de qué]», y 19
+marcadas ★—, con la plana y la columna de cada caja (los enlaces
+`[[caja:…]]` las muestran). «Solo ★» deja los centrales; «Tapar» deja el
+rótulo y las hipótesis para recitar la tesis (un clic destapa una caja).
+Además, **Si piden → usa** (12 filas, con buscador) y el método de 5 pasos.
+
+**Ejercicios** (`content/ejercicios.js`): 20 —cuatro por sección de la 3.1
+a la 3.4, dos de la 3.5 y dos de pruebas pasadas (I1 2026-1 Ej 3, I2 2026-1
+Ej 1)—. Los 13 de la guía (E1–E13) traen la capa guiada (Señal, Abro, Idea,
+Ojo, Conexión, minutos). El desarrollo y el **compacto** —cómo se escribe en
+la prueba, armado desde los pasos (`js/views/items.js`)— van plegados:
+primero se intenta, después se mira.
+
+**Simulacros** (`content/simulacros.js`): 6 pruebas de 3 problemas de 6
+puntos, con puntos por parte y pauta (idea, partes, errores típicos, puntaje
+sugerido). Del 1 al 3 con el formulario de estudio; del 4 al 6, solo con el
+legal. «Comenzar (2 h)» pone `?t0=` en el hash: el reloj sobrevive a una
+recarga y las pautas no se pintan hasta «Entregar», que destapa la pauta con
+una autocorrección por partes y la nota estimada (escala 1–7 al 60 %).
+
+## Memoria, Anki y lo demás
+
+- **Memoria** (`content/memoria.js`): los 38 ejercicios y problemas en **7
+  jugadas** —A Normar, B Representar, C Extender y anular, D Separar,
+  E Débil y fuerte, F Acotar y compactar, G Reflexividad—, cada uno en una
+  sola. Cada jugada trae mantra, señal, esqueleto,
+  las fórmulas que conviene tener anotadas (con «cuándo»), cómo se
+  encadenan, trampas y una **tarjeta de gol** por ejercicio (qué tener, la
+  jugada, la línea que lo resuelve, el ojo y el compacto). Además el método,
+  el mapa ejercicio × herramienta (15 herramientas) y 10 parentescos.
+  «Tapar» es una clase en el DOM: no se guarda nada.
+- **Anki** (`js/views/anki.js`): fichas de catálogo que giran. Tres mazos:
+  todo, teoremas (rótulo → hipótesis y tesis) y enunciados (→ de dónde es y
+  su jugada). «La sabía» la saca; «Otra vez» la devuelve tres cartas más
+  atrás. Teclas: espacio da vuelta, ← otra vez, → la sabía. La ronda vive en
+  el módulo mientras la pestaña está abierta; al recargar se baraja de cero.
+- **Pronóstico** y **relámpago** (`content/guia.js`): la Parte I de la guía
+  (evidencia, arquetipos, ranking, trampas) y 26 V/F con su porqué y su
+  referencia, las 12 demostraciones que hay que saber sin formulario y el
+  checklist de 7 antes de entregar.
+- **Erratas** (`content/erratas.js`): E1–E4 de fondo, T1–T5 tipográficas y
+  las diferencias menores. **Plan** (`content/plan.js`): un día por fila,
+  con qué hacer si te atrasas. **Biblioteca**: los 4 PDF con su miniatura.
+
+## Pruebas
+
+`bash pruebas/probar.sh` corre cuatro suites (en Linux; el motor es `node`):
+
+- **probar_modulos.py** — estática: nada guarda estado, todo import existe,
+  no hay `${` en los textos ni `\` en una cadena entre comillas (fuera de
+  `String.raw` JavaScript se come la barra), toda clase que pinta el JS tiene
+  CSS y todo lo enlazado desde `index.html` y los CSS existe. (El motor solo
+  entiende `export const/function/class` y `export default`: nada de
+  `export { … }`.)
+- **probar_contenido.py** — carga `content/` con `pruebas/motor.py` y exige
+  el **canon** del §3 (Def 3.1, Teo 3.1–3.17, Cor 3.1–3.12, Prop 3.1–3.10 y
+  Lema 3.1–3.4: 44 resultados) una vez y en orden; que todo `[[…]]`,
+  `usa` y `ref` resuelva; que cada figura registrada se use una vez; que
+  cada ejercicio y problema tenga su desarrollo y su gol, en **una** jugada;
+  que los puntos sumen 6 por problema y 18 por simulacro; que cada caja
+  apunte a un enunciado; los 26 V/F con respuesta y referencia; `$` y llaves
+  cerradas, y **todo comando de TeX en una lista revisada** (uno nuevo hace
+  fallar la prueba hasta que alguien lo mire).
+- **probar_figuras.py** — las 11 figuras en dos capas: (1) **1392 dibujos**
+  (estado inicial, cada extremo de cada control, cada opción y combinaciones
+  al azar, a 320/390/640/900 px, más arrastres al azar): no revientan, no
+  escriben `NaN`/`undefined`, el SVG cierra y toda clase existe en
+  `figuras.css`; (2) **las matemáticas**: norma dual = máximo muestreado y
+  punto normante en la esfera; extensiones únicas en $\ell^2$ y un segmento
+  donde corresponde; el intervalo del Lema 3.2.A = la cara de la bola dual,
+  cota de todos los $\mu$ y alcanzado en el límite; distancia primal = dual;
+  $\delta(\varepsilon)$ entre el exacto y un paso del muestreo en $\ell^2$, $0$ en
+  $\ell^1$ y $\ell^\infty$; galga homogénea, subaditiva, $1$ en el borde y
+  $\le\|x\|/r$; la banda de separación del ancho de la distancia (contra
+  fuerza bruta); $\int|\sin n\pi t|=2/\pi$, $\int\sin n\pi t$ y $\int nt^{n-1}t^k$
+  contra sus fórmulas, el testigo de $\|\psi_n-\delta_1\|_*$ cerca de 2;
+  Mazur exacto; $1-2^{-N}$ y $f(x_k)=1-1/k$; la vecindad débil contiene su
+  núcleo, de dimensión $3-k$.
+- **navegador.cjs** — Chromium de verdad (Playwright 1.49.1 de la caché de
+  npx): las 33 rutas sin errores de consola, sin `mjx-merror`, sin `$`
+  sueltos ni `undefined`/`NaN`; **todo enlace interno** (≈280) lleva a algo
+  que existe, con su ancla —cada página se carga una vez y ahí se buscan
+  todas sus anclas; los `#/ref/` se resuelven con el mismo `REFS` del
+  router—; las 11 figuras se montan al acercarse; las fuentes cargan; el
+  reloj de un simulacro sobrevive a recargar y no deja ver pautas; el frente
+  del Anki no delata la respuesta; el buscador de «Si piden» filtra; el
+  relámpago corrige; y a **390 px**, con todo lo plegado abierto, ninguna
+  pantalla desborda. `--rapido` se salta esto último.
+
+`pruebas/motor.py` ordena los módulos solo, siguiendo los imports: no hay
+una lista a mano que actualizar.
+
+## Publicar
+
+`git push` a `main` y Cloudflare Pages vuelve a publicar solo (`bash
+build.sh` → `dist/`, sin `pruebas/` ni `herramientas/`). El detalle, y cómo
+comparar lo publicado con `dist/` archivo por archivo, en `DESPLIEGUE.md`.
