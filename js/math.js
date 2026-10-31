@@ -66,9 +66,15 @@ export function ajustarAnchas(raices) {
     if (!raiz || !raiz.querySelectorAll) return;
     raiz.querySelectorAll('mjx-container:not([display="true"])').forEach(m => {
       m.classList.remove('mjx-ancha');
-      const padre = m.parentElement;
-      const disponible = padre ? padre.clientWidth : 0;
-      if (disponible && m.getBoundingClientRect().width > disponible + 1) m.classList.add('mjx-ancha');
+      /* Se mide contra la caja que la contiene: si el padre es inline (el
+         <span class="nw"> que la pega a su puntuación, un <strong>, un
+         enlace), su clientWidth es 0 y hay que subir. */
+      let padre = m.parentElement;
+      while (padre && padre !== raiz && getComputedStyle(padre).display === 'inline') padre = padre.parentElement;
+      if (!padre) return;
+      const cs = getComputedStyle(padre);
+      const disponible = padre.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0);
+      if (disponible > 0 && m.getBoundingClientRect().width > disponible + 1) m.classList.add('mjx-ancha');
     });
   });
 }

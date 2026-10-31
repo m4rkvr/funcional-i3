@@ -209,6 +209,10 @@ export default {
             }
           ]
         },
+        { t: 'fig', fig: 'unif-convexo', id: 'fig-uconv', corto: 'Convexidad uniforme',
+          titulo: r`El módulo de convexidad $\delta(\eps)$ de las bolas de $\ell^p$`,
+          uso: r`Mueve $p$ y $\eps$; **Reproducir** lleva $p$ de $2$ a $\infty$.`,
+          md: r`$\delta(\eps)$ es cuánto queda dentro de la bola, como mínimo, el punto medio de dos puntos de la esfera a distancia $\ge\eps$. En el disco ($p=2$) es $1-\sqrt{1-\eps^2/4}$ (el paralelogramo, [[h9|H9]]); con $1<p<\infty$ es positivo; con $p=1$ o $p=\infty$ es $0$: hay caras planas. Positivo para todo $\eps$ es **uniformemente convexo**, y eso da reflexivo ([[teo-3.9|Teo 3.9]], Milman–Pettis).` },
         {
           t: 'thm',
           id: 'prop-3.9',

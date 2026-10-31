@@ -106,8 +106,10 @@ export function resultadoHTML(b, opciones = {}) {
   const clases = ['res', 'k-' + (esExtra ? 'extra' : b.kind)];
   const rot = esExtra ? `Extra · ${b.rotulo}` : rotulo(b);
   const fuente = esExtra ? b.fuente : b.ref;
-  const enlace = opciones.sinEnlace ? `<span class="res-rot">${mdInline(rot)}</span>`
-    : `<a class="res-rot" href="#/ref/${b.id}">${mdInline(rot)}</a>`;
+  /* En la materia, H1 vive partido en h1a y h1b: la caja del formulario lleva a la primera parte. */
+  const destino = REFS.has(b.id) ? b.id : REFS.has(b.id + 'a') ? b.id + 'a' : null;
+  const enlace = opciones.sinEnlace || !destino ? `<span class="res-rot">${mdInline(rot)}</span>`
+    : `<a class="res-rot" href="#/ref/${destino}">${mdInline(rot)}</a>`;
   const clase = clases.join(' ');
   return `<div class="${clase}"${opciones.conId === false ? '' : ` id="${b.id}"`}>
     <header class="res-cab">

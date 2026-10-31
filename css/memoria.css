@@ -8,13 +8,13 @@
 .me-sec { margin-top: 2.2rem; }
 .me-bajada { color: var(--tinta-2); max-width: 46rem; margin-bottom: 1rem; }
 
-.me-metodo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .8rem 1.4rem; }
+.me-metodo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: .8rem 1.4rem; }
 .me-metodo-paso { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .5rem; }
 .me-metodo-n { font-family: var(--f-display); font-style: italic; font-size: 1.6rem; color: var(--oro-texto); line-height: 1.1; text-align: right; }
 .me-metodo-tit { font-weight: 600; }
 .me-metodo-txt { color: var(--tinta-2); font-size: .96rem; }
 
-.me-gtarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 1rem; }
+.me-gtarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: 1rem; }
 .me-gtarjeta { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); gap: .8rem; padding: 1rem 1.1rem; border: 1px solid var(--filete); border-radius: var(--radio); background: var(--papel-hoja); color: var(--tinta); transition: border-color .2s, transform .2s; }
 .me-gtarjeta:hover { border-color: var(--filete-oro); transform: translateY(-2px); color: var(--tinta); }
 .me-gletra { font-family: var(--f-display); font-size: 3.4rem; line-height: .9; color: var(--burdeos); text-align: center; }
@@ -41,19 +41,19 @@
 .me-mapa-c { text-align: center; border-left: 1px solid var(--filete-2); }
 .me-mapa-c.si { background: var(--oro-velo); }
 .me-punto { display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: var(--burdeos); }
-.me-leyenda { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr)); gap: .3rem 1.2rem; font-size: .92rem; }
+.me-leyenda { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr)); gap: .3rem 1.2rem; font-size: .92rem; }
 .me-leyenda-item { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
 .me-leyenda-c { font-variant-caps: all-small-caps; letter-spacing: .06em; color: var(--burdeos); font-weight: 600; min-width: 3.5rem; }
 .me-leyenda-n { color: var(--tinta-2); }
 
-.me-paren-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: .7rem 1.2rem; }
+.me-paren-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr)); gap: .7rem 1.2rem; }
 .me-paren { padding: .6rem .8rem; border-left: 2px solid var(--filete-oro); }
 .me-paren-chips { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .3rem; }
 .me-paren-sep { color: var(--oro); font-style: italic; margin: 0 .2rem; }
 .me-paren-txt { color: var(--tinta-2); font-size: .95rem; }
 .me-chip { color: var(--azul); border-color: color-mix(in srgb, var(--azul) 35%, transparent); }
 
-.me-hoja { display: grid; grid-template-columns: repeat(auto-fill, minmax(26rem, 1fr)); gap: 1rem 1.6rem; }
+.me-hoja { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(26rem, 100%), 1fr)); gap: 1rem 1.6rem; }
 .me-hoja-grupo { border-top: 1px solid var(--filete-oro); padding-top: .5rem; }
 .me-hoja-cab { color: var(--tinta); font-weight: 600; font-size: 1.1rem; }
 .me-hoja-lista { list-style: none; margin: .3rem 0 0; padding: 0; }
@@ -87,8 +87,8 @@
 .me-trampas .me-caja-etq { color: var(--bermellon); }
 .me-cadena .me-caja-txt { font-style: italic; }
 
-.me-formulas { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
-.me-formula { padding: .7rem 1rem .8rem; border: 1px solid var(--filete-2); border-radius: var(--radio); background: var(--papel-hoja); }
+.me-formulas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+.me-formula { min-width: 0; padding: .7rem 1rem .8rem; border: 1px solid var(--filete-2); border-radius: var(--radio); background: var(--papel-hoja); }
 .me-formula-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .7rem; }
 .me-formula-nombre { font-weight: 600; }
 .me-formula-cuando { font-size: .93rem; color: var(--tinta-2); }
@@ -96,8 +96,8 @@
 
 .me-goles-cab { display: flex; align-items: center; gap: 1rem; }
 .me-goles-cab .h-seccion { flex: 1; }
-.me-goles-lista { display: grid; gap: 1rem; }
-.gol { padding: 1rem 1.15rem 1rem; border: 1px solid var(--filete); border-radius: var(--radio); background: var(--papel-hoja); }
+.me-goles-lista { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.gol { min-width: 0; padding: 1rem 1.15rem 1rem; border: 1px solid var(--filete); border-radius: var(--radio); background: var(--papel-hoja); }
 .gol-cab { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .8rem; align-items: baseline; }
 .gol-sigla { font-variant-caps: all-small-caps; letter-spacing: .06em; font-weight: 600; color: var(--azul); font-variant-numeric: lining-nums; white-space: nowrap; }
 .gol-cab-txt { min-width: 0; }

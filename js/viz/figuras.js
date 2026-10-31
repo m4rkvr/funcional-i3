@@ -15,8 +15,24 @@
 
 import { md, mdInline } from '../math.js';
 import { montar } from './motor.js';
+import { bolasDuales, extension, distancia, unifConvexo } from './normas.js';
+import { minkowski, separacion } from './convexos.js';
+import { nucleos, tn, mazur, noAlcanza } from './sucesiones.js';
+import { vecindadDebil } from './vecindad.js';
 
+/* El nombre de cada figura es el que usa el bloque `fig` en content/. */
 export const FIGURAS = {
+  'bolas-duales': bolasDuales,
+  extension,
+  'distancia-dual': distancia,
+  minkowski,
+  separacion,
+  nucleos,
+  mazur,
+  'vecindad-debil': vecindadDebil,
+  tn,
+  'unif-convexo': unifConvexo,
+  'no-alcanza': noAlcanza
 };
 
 export function figuraHTML(b) {

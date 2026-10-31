@@ -21,6 +21,7 @@
 .anki-carta { perspective: 1800px; cursor: pointer; }
 .anki-carta-in {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   transform-style: preserve-3d;
   transition: transform .55s cubic-bezier(.2, .7, .2, 1);
 }

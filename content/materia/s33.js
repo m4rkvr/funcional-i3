@@ -72,6 +72,10 @@ export default {
             r`(a) se usa constantemente así: si $x_n\wto x$ y $x_n\in C$ convexo cerrado, entonces $x\in C$. Por ejemplo, si $\nm{x_n}\le1$ y $x_n\wto x$, entonces $\nm x\le1$.`
           ]
         },
+        { t: 'fig', fig: 'mazur', id: 'fig-mazur', corto: 'Mazur',
+          titulo: r`$e_n$ y sus promedios en $\ell^2$, $\ell^1$ y $c_0$`,
+          uso: r`**Reproducir** promedia más vectores; cambia el espacio.`,
+          md: r`En $\ell^2$ y en $c_0$, $e_n\wto0$ aunque $\nm{e_n}=1$; Mazur ([[prop-3.2|Prop 3.2]] y [[h2|H2]]) dice que entonces hay combinaciones convexas que convergen **en norma**: los promedios de $N$ vectores tienen norma $1/\sqrt N$ en $\ell^2$ y $1/N$ en $c_0$. En $\ell^1$ no: $e_n$ ni siquiera converge débil (contra $(1,1,\dots)\in\ell^\infty$ da siempre $1$) y los promedios tienen norma $1$.` },
         {
           t: 'thm',
           id: 'prop-3.3',
@@ -101,6 +105,10 @@ export default {
             r`**Error frecuente**: «$x_n\wto x$ y $\nm{x_n}=1$ implican $\nm x=1$» es *falso*: en $\ell^2$, $e_n\wto0$. Solo vale $\nm x\le\liminf\nm{x_n}$ (Prop. 3.6). La esfera no es débil cerrada.`
           ]
         },
+        { t: 'fig', fig: 'vecindad-debil', id: 'fig-vecindad', corto: 'Vecindades',
+          titulo: r`Una vecindad débil la deciden $k$ funcionales: contiene un subespacio`,
+          uso: r`Cambia $k$ y $\eps$; arrastra para girar.`,
+          md: r`$V=\{x:|f_i(x)|<\eps,\ i\le k\}$ contiene entero el subespacio $\bigcap_i\Ker f_i$: un plano con $k=1$, una recta con $k=2$. En $\R^3$, con $k=3$ queda una caja acotada; en dimensión infinita eso nunca pasa: $k$ funcionales no alcanzan a cerrar todas las direcciones y siempre queda una recta dentro ([[prop-3.3|Prop 3.3]]). Por eso los abiertos débiles no son acotados y la esfera es débilmente densa en la bola.` },
         {
           t: 'thm',
           id: 'prop-3.4',
@@ -350,6 +358,10 @@ export default {
             r`En $C[a,b]$ la caracterización «$x_n\wto x\sii$ acotada $+$ puntual» usa $C[a,b]^*\iso M[a,b]$ (Teo 3.17) y convergencia dominada (Conway III.14.7). La dirección fácil, débil $\imp$ puntual (con $\delta_t$), basta casi siempre.`
           ]
         },
+        { t: 'fig', fig: 'tn', id: 'fig-tn', corto: r`$t^n$`,
+          titulo: r`$t^n$ en $C[0,1]$: acotada y sin subsucesión débil`,
+          uso: r`**Reproducir** sube $N$; mueve $t$ para evaluar con $\delta_t$.`,
+          md: r`Si una subsucesión $t^{n_k}$ convergiera débil a algún $x\in C[0,1]$, evaluando con $\delta_t\in C[0,1]^*$ sería $x(t)=\lim t^{n_k}$: $0$ para $t<1$ y $1$ en $t=1$, que no es continua. Así $(t^n)$ es acotada sin subsucesiones débilmente convergentes, y $C[0,1]$ no es reflexivo ([[h4|H4]], [[h6|H6]]).` },
         {
           t: 'extra',
           id: 'h5',

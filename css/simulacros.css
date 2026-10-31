@@ -131,7 +131,7 @@
 
 .autocorr { margin-top: 2.6rem; }
 .autocorr-txt { color: var(--tinta-2); margin-bottom: .8rem; }
-.autocorr-tabla { display: grid; gap: .6rem; }
+.autocorr-tabla { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; }
 .autocorr-prob { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .55rem .8rem; border: 1px solid var(--filete-2); border-radius: var(--radio); background: var(--papel-hoja); }
 .autocorr-p { font-variant-caps: all-small-caps; letter-spacing: .08em; color: var(--burdeos); font-weight: 600; min-width: 1.8rem; }
 .autocorr-parte { display: inline-flex; align-items: baseline; gap: .3rem; font-style: italic; color: var(--tinta-2); }

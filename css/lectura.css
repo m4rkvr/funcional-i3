@@ -323,7 +323,7 @@ details[open] > summary .demo-flecha { transform: translateY(.06em) rotate(90deg
 /* ------------------------------------------------------------ al pie del capítulo */
 
 .cap-usan { max-width: var(--medida); margin-top: 3rem; }
-.cap-usan-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .5rem .9rem; }
+.cap-usan-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: .5rem .9rem; }
 .cap-usan-item { display: flex; flex-direction: column; padding: .55rem .8rem; border: 1px solid var(--filete-2); border-radius: var(--radio); color: var(--tinta); }
 .cap-usan-item:hover { border-color: var(--filete-oro); background: var(--oro-velo); color: var(--tinta); }
 .cap-usan-rot { font-variant-caps: all-small-caps; letter-spacing: .07em; color: var(--azul); font-variant-numeric: lining-nums; }

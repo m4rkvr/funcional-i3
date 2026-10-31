@@ -23,7 +23,7 @@ body {
   font-size: var(--cuerpo);
   line-height: var(--interlinea);
   font-variant-numeric: oldstyle-nums proportional-nums;
-  font-feature-settings: 'kern', 'liga', 'onum';
+  font-feature-settings: 'kern', 'liga';
   font-kerning: normal;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -413,6 +413,11 @@ mjx-container[display="true"] {
 }
 mjx-container { max-width: 100%; }
 mjx-container[jax="SVG"] > svg { overflow: visible; }
+/* La copia MathML para lectores de pantalla va oculta con clip, pero se
+   maqueta con las fuentes del sistema, puede salir más ancha que el SVG y
+   Chromium la cuenta en el ancho de la página: a 390 px hacía desbordar
+   párrafos que se veían bien. Se lee igual con el ancho acotado. */
+mjx-container mjx-assistive-mml { max-width: 100% !important; }
 
 /* ------------------------------------------------------------ destello al llegar a un ancla */
 
@@ -457,6 +462,9 @@ body.en-portada #colofon { border-top: none; }
   .indice-cols { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 420px) {
+  #cabecera { gap: .7rem; }
+  .cab-marca { flex: 0 1 auto; min-width: 0; gap: .45rem; }
+  .cab-marca-txt { letter-spacing: .07em; overflow: hidden; text-overflow: ellipsis; }
   .cab-marca-txt .cab-marca-sub { display: none; }
   #view { padding-top: 1.6rem; }
   .h-seccion { font-size: 1.7rem; }

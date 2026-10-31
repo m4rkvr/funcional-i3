@@ -144,6 +144,10 @@ export default {
             r`Cadena: $\cz^*\iso\ell^1$, $\cz^{**}\iso(\ell^1)^*\iso\ell^\infty$, y $J:\cz\to\cz^{**}$ corresponde a la inclusión $\cz\subseteq\ell^\infty$, que no es sobre. Así $\cz$ no es reflexivo, aunque su dual $\ell^1$ sea separable (es uno de los pocos ejemplos; Conway V.5).`
           ]
         },
+        { t: 'fig', fig: 'no-alcanza', id: 'fig-no-alcanza', corto: 'No se alcanza',
+          titulo: r`Una norma dual que no se alcanza`,
+          uso: r`**Reproducir** mejora el candidato; cambia el espacio.`,
+          md: r`En $c_0$, $f(x)=\sum_i2^{-i}x_i$ tiene $\nmd f=\nm y_1=1$ ([[teo-3.13|Teo 3.13]]); los $x^{(N)}=(1,\dots,1,0,\dots)$ dan $1-2^{-N}\to1$, pero el único que daría $1$ es $(1,1,\dots)\in\ell^\infty\setminus c_0$. En $C[0,1]$, $f=\int_0^{1/2}-\int_{1/2}^1$ tiene norma $1$ y solo la alcanzaría el signo, que no es continuo. Un funcional que no alcanza su norma prueba que el espacio no es reflexivo (James, [[h7|H7]]) y, por [[h1b|H1(b)]], que ningún punto fuera de su núcleo tiene un punto más cercano en él.` },
         {
           t: 'thm',
           id: 'teo-3.14',

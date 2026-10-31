@@ -109,6 +109,10 @@ $$t\ell(x')+s\ell(x)=(s+t)\,\ell\!\Big(\tfrac{tx'+sx}{s+t}\Big)\le(s+t)\,f\!\Big
             r`La extensión puede no ser única: en $(\R^2,\nm\cdot_1)$, $\ell_0(t,0)=t$ tiene las extensiones $(a,b)\mapsto a+cb$ con $|c|\le1$, todas de norma $\max\{1,|c|\}=1$. En $(\R^2,\nm\cdot_2)$, en cambio, la extensión es única (solo $c=0$).`
           ]
         },
+        { t: 'fig', fig: 'extension', id: 'fig-extension', corto: 'Extensiones',
+          titulo: r`Todas las extensiones de igual norma son una cara de la bola dual`,
+          uso: r`Cambia $p$ y el ángulo de la recta $Y$; prueba los atajos.`,
+          md: r`Un funcional de norma $1$ en la recta $Y$ se extiende a todo $\R^2$ sin aumentar la norma ([[cor-3.1|Cor 3.1]]). Las extensiones son los $c$ con $\langle c,u\rangle=\nm u_p$ y $\nm c_q\le1$: la cara de la bola dual que expone $u$. Si la norma es **lisa** ($1<p<\infty$) la cara es un punto y la extensión es única; en $\ell^1$ con $Y$ un eje es un segmento —la observación del Cor 3.1: $a+cb$ con $|c|\le1$—, y en $\ell^\infty$ lo es con $Y$ la diagonal (con $Y$ un eje, la bola de $\ell^1$ expone un vértice y la extensión vuelve a ser única). La lectura «intervalo del Lema 3.2.A» es el $[\underline c,\bar c]$ de la demostración: para $\mu>0$, $\nm{\mu u+e}-\mu\nm u$ es un cociente incremental de la norma que decrece con $\mu$, así que $\bar c$ es la derivada direccional de $\nm\cdot_p$ en $u$ hacia $e$ (el ínfimo no se alcanza: es el límite $\mu\to\infty$) y $\underline c$ la de $-e$ cambiada de signo.` },
         {
           t: 'thm',
           id: 'cor-3.2',
@@ -180,6 +184,10 @@ $$t\ell(x')+s\ell(x)=(s+t)\,\ell\!\Big(\tfrac{tx'+sx}{s+t}\Big)\le(s+t)\,f\!\Big
             }
           ]
         },
+        { t: 'fig', fig: 'distancia-dual', id: 'fig-distancia', corto: 'Distancia dual',
+          titulo: r`La distancia a una recta: mínimo primal, máximo dual`,
+          uso: r`Arrastra $x_0$; cambia $p$ y la recta $Y$.`,
+          md: r`La bola de $\ell^p$ centrada en $x_0$, inflada hasta tocar $Y$, tiene radio $\dist(x_0,Y)$: es el mínimo primal. El funcional $T=n/\nm n_q$, con $n\perp Y$, tiene norma $1$, se anula en $Y$ y da $T(x_0)=\dist(x_0,Y)$: es el máximo dual de [[h1a|H1(a)]], que siempre se alcanza. Las dos lecturas coinciden para todo $p$; con $p=1$ o $p=\infty$ el punto más cercano puede no ser único.` },
         {
           t: 'thm',
           id: 'cor-3.5',
@@ -273,6 +281,10 @@ $$t\ell(x')+s\ell(x)=(s+t)\,\ell\!\Big(\tfrac{tx'+sx}{s+t}\Big)\le(s+t)\,f\!\Big
             }
           ]
         },
+        { t: 'fig', fig: 'minkowski', id: 'fig-minkowski', corto: 'Minkowski',
+          titulo: r`El funcional de Minkowski: cuánto hay que agrandar $C$ para llegar a $x$`,
+          uso: r`Arrastra $x$ y cambia el convexo.`,
+          md: r`$p(x)$ es el $t$ con $x$ en el borde de $tC$; los contornos punteados son $\{p=\frac12\}$, $\{p=\frac32\}$ y $\{p=2\}$. Se ven las propiedades del lema: $p\le\nm x/r$, con $r$ el radio del círculo gris dentro de $C$; $p$ es homogénea (los niveles son copias de $C$); y $C=\{p<1\}$ si $C$ es abierto. Con este $p$ como función convexa, el [[teo-3.2|Teo 3.2]] da el hiperplano del [[teo-3.3|Teo 3.3]].` },
         {
           t: 'thm',
           id: 'teo-3.3',
@@ -343,6 +355,10 @@ $$t\ell(x')+s\ell(x)=(s+t)\,\ell\!\Big(\tfrac{tx'+sx}{s+t}\Big)\le(s+t)\,f\!\Big
             }
           ]
         },
+        { t: 'fig', fig: 'separacion', id: 'fig-separacion', corto: 'Separación',
+          titulo: r`Separar: un punto de un convexo, dos convexos, y dónde falla`,
+          uso: r`Elige el caso; arrastra el punto o el convexo $C$.`,
+          md: r`Con $K$ convexo cerrado y $x_0\notin K$ ([[cor-3.8|Cor 3.8]]), o con $C$ compacto y $K$ cerrado ([[cor-3.9|Cor 3.9]]), cabe una **banda** entre ellos: su ancho es la distancia. En «dónde falla», $A=\{y\ge1/x\}$ y $B=\{y\le0\}$ son convexos cerrados y disjuntos pero a distancia $0$: los separa $y=0$, sin banda. Por eso el Cor 3.9 pide uno compacto, y por eso importa la errata del apunte, que omite «cerrados».` },
         {
           t: 'thm',
           id: 'prop-a10.2',

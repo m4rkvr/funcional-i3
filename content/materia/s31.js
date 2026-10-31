@@ -31,6 +31,10 @@ export default {
           md: r`El dual topológico $X^*$ reúne los funcionales lineales *continuos*. Por el Teorema 2.1, $x^*$ lineal es continuo sii es acotado, sii $\nmd{x^*}<\infty$, y $\nmd{x^*}$ es la *menor* constante $\kappa$ con $|x^*(x)|\le\kappa\nm x$ para todo $x$.`
         },
         { t: 'def', id: 'def-dual' },
+        { t: 'fig', fig: 'bolas-duales', id: 'fig-bolas', corto: 'Bolas duales',
+          titulo: r`La norma dual en el plano: $B_p$, $B_q$ y el punto normante`,
+          uso: r`Arrastra la flecha $c$ y mueve $p$; **Reproducir** recorre $p$ de $1$ a $\infty$.`,
+          md: r`En $(\R^2,\nm\cdot_p)$ el dual es $(\R^2,\nm\cdot_q)$ con $\frac1p+\frac1q=1$ ([[teo-3.11|Teo 3.11]]): la norma dual de $c$ es el máximo de $\langle c,x\rangle$ sobre la bola $B_p$ —la **cota** y el **extremal** de la receta, en un dibujo—. La recta $\{\langle c,x\rangle=\nm c_q\}$ toca la bola en el punto normante del [[cor-3.2|Cor 3.2]](a); con $p=1$ o $p=\infty$ hay posiciones de $c$ en que la toca en una cara entera: el funcional normante no es único.` },
         {
           t: 'thm',
           id: 'teo-3.1',
@@ -111,7 +115,11 @@ En la §3.2 se verá que $J$ es una isometría (Cor. 3.3), de modo que $X$ «vi
         { t: 'ejercicio', ej: 'ej-3.1.1' },
         { t: 'ejercicio', ej: 'ej-3.1.2' },
         { t: 'ejercicio', ej: 'ej-3.1.3' },
-        { t: 'ejercicio', ej: 'ej-3.1.4' }
+        { t: 'ejercicio', ej: 'ej-3.1.4' },
+        { t: 'fig', fig: 'nucleos', id: 'fig-nucleos', corto: 'Núcleos',
+          titulo: r`Funcionales integrales en $C[0,1]$: oscilar y concentrarse`,
+          uso: r`**Reproducir** sube $n$; cambia el núcleo y la función $x$.`,
+          md: r`Con $\rho_n=\sin(n\pi t)$ (el [[ej:ej-3.1.4|Ej 3.1.4]]) el producto $\rho_nx$ se cancela cada vez mejor y $x_n^*(x)\to0$, pero la norma es siempre $\int|\rho_n|=2/\pi$: $x_n^*\wsto0$ sin converger en norma. Con $\rho_n=nt^{n-1}$ (el [[sim:sim-1-p2|Simulacro 1 · P2]]) la masa se va a $t=1$ y $\psi_n(x)\to x(1)$: $\psi_n\wsto\delta_1$; el testigo (la carpa) muestra que aun así $\nmd{\psi_n-\delta_1}=2$.` }
       ]
     }
   ]

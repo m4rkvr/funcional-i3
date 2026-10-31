@@ -42,6 +42,10 @@
 .fg-svg.fg-arrastrable { cursor: crosshair; }
 .fg-svg.fg-arrastrando { cursor: grabbing; }
 
+/* Cifras modernas en todo lo que es de la figura: el 1 antiguo de Garamond
+   parece una ı, y «p = 1» o «(1,1,1,…)» se leerían mal. */
+.fg-svg text, .fg-lect, .fg-controles { font-variant-numeric: lining-nums; }
+
 .fg-svg text {
   font-family: var(--f-texto);
   fill: var(--tinta-2);
@@ -115,14 +119,14 @@
 .b-fig sup, .b-fig sub { font-size: .72em; line-height: 0; }
 
 .fg-lect {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
   gap: .5rem 1rem; margin: .8rem 0 0;
 }
 .fg-l { margin: 0; min-width: 0; }
 .fg-l dt {
   display: flex; align-items: center; gap: .45rem;
-  font-variant-caps: all-small-caps; letter-spacing: .06em;
-  font-size: .95rem; color: var(--tinta-2); line-height: 1.25;
+  font-style: italic;
+  font-size: .92rem; color: var(--tinta-2); line-height: 1.25;
 }
 .fg-l dd { margin: .1rem 0 0; font-size: 1.15rem; color: var(--tinta); font-variant-numeric: lining-nums tabular-nums; overflow-wrap: anywhere; }
 .fg-sw { flex: none; display: inline-block; width: 14px; height: 3px; border-radius: 2px; background: var(--tinta-3); }
@@ -145,7 +149,7 @@
 .fg-ctl { display: flex; align-items: center; gap: .55rem; min-width: 0; }
 .fg-ctl-rango { flex: 1 1 240px; }
 .fg-ctl-opc { flex-wrap: wrap; }
-.fg-etq { font-variant-caps: all-small-caps; letter-spacing: .07em; color: var(--tinta-2); white-space: nowrap; font-size: .98rem; }
+.fg-etq { font-style: italic; color: var(--tinta-2); white-space: nowrap; font-size: .98rem; }
 .fg-valor { flex: none; min-width: 4.4em; text-align: right; color: var(--tinta); font-variant-numeric: lining-nums tabular-nums; }
 
 .fg-rango {
@@ -164,7 +168,7 @@
 .fg-seg { display: inline-flex; flex-wrap: wrap; }
 .fg-op, .fg-btn {
   font: inherit;
-  font-variant-caps: all-small-caps; letter-spacing: .07em; font-size: .98rem;
+  letter-spacing: .01em; font-size: .95rem;
   color: var(--tinta-2); background: none; cursor: pointer;
   border: 1px solid var(--filete); padding: .18rem .7rem .26rem;
   transition: background .15s, color .15s, border-color .15s;
@@ -184,7 +188,7 @@
 
 .fg-int { cursor: pointer; display: inline-flex; align-items: center; gap: .4rem; }
 .fg-int input { accent-color: var(--burdeos); width: 15px; height: 15px; margin: 0; cursor: pointer; }
-.fg-int-txt { font-variant-caps: all-small-caps; letter-spacing: .07em; color: var(--tinta-2); }
+.fg-int-txt { font-style: italic; color: var(--tinta-2); }
 .fg-int:hover .fg-int-txt { color: var(--burdeos); }
 
 .fg-op:focus-visible, .fg-btn:focus-visible, .fg-rango:focus-visible, .fg-int input:focus-visible {
