@@ -107,3 +107,100 @@
   .fe-item { grid-template-columns: 2.2rem minmax(0, 1fr); gap: .6rem; }
   .fe-fila { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
 }
+
+/* ------------------------------------------------------------ el pronóstico */
+
+.pronostico { max-width: 50rem; }
+.pr-evid { margin: 0; }
+.pr-evid-fila { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.2rem; padding: .7rem 0; border-bottom: 1px solid var(--filete-2); }
+.pr-evid-fila:first-child { border-top: 1px solid var(--filete-oro); }
+.pr-evid-fila dt { font-size: .96rem; }
+.pr-evid-fila dd { margin: 0; color: var(--azul); font-size: .96rem; }
+.pr-arq { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.pr-arq-c { border: 1px solid var(--filete); border-top: 3px solid var(--oro); border-radius: var(--radio); padding: .9rem 1rem 1rem; background: var(--papel-hoja); }
+.pr-arq-id { font-family: var(--f-display); font-style: italic; font-size: 2rem; line-height: 1; color: var(--burdeos); }
+.pr-arq-nom { font-size: 1.15rem; font-weight: 500; margin: .1rem 0 .4rem; }
+.pr-arq-md { font-size: .95rem; color: var(--tinta-2); }
+.pr-arq-cajas { margin-top: .6rem; font-size: .95rem; }
+.pr-arq-cajas .etq { color: var(--oro-texto); }
+.pr-rank { list-style: none; margin: 0; padding: 0; }
+.pr-rank-n { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--filete-2); }
+.pr-rank-etq { font-family: var(--f-display); font-style: italic; font-size: 1.4rem; line-height: 1.1; }
+.pr-rank-n.nivel-1 .pr-rank-etq { color: var(--burdeos); }
+.pr-rank-n.nivel-2 .pr-rank-etq { color: var(--oro-texto); }
+.pr-rank-n.nivel-3 .pr-rank-etq { color: var(--tinta-3); }
+.pr-rank-lista { margin: 0; padding-left: 1.1rem; }
+.pr-rank-lista li + li { margin-top: .35rem; }
+.pr-rank-lista li::marker { color: var(--oro); }
+.pr-trampas { margin: 0; padding: 0; list-style: none; counter-reset: trampa; }
+.pr-trampas li { counter-increment: trampa; position: relative; padding: .55rem 0 .55rem 2.6rem; border-bottom: 1px solid var(--filete-2); }
+.pr-trampas li::before { content: counter(trampa); position: absolute; left: 0; top: .35rem; font-family: var(--f-display); font-style: italic; font-size: 1.6rem; color: var(--bermellon); width: 2rem; text-align: right; line-height: 1.2; }
+
+/* ------------------------------------------------------------ el test relámpago */
+
+.relampago { max-width: 48rem; }
+.rl-barra {
+  position: sticky; top: var(--cab-alto); z-index: 15;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem;
+  padding: .6rem 0; margin-bottom: 1rem;
+  background: color-mix(in srgb, var(--papel) 94%, transparent);
+  border-bottom: 1px solid var(--filete-2);
+}
+.rl-marcador { margin-right: auto; color: var(--tinta-2); font-variant-numeric: lining-nums; }
+.rl-marcador b { color: var(--burdeos); }
+.rl-reloj { font-variant-numeric: lining-nums tabular-nums; font-size: 1.35rem; color: var(--tinta); border: 1px solid var(--filete-oro); border-radius: 999px; padding: 0 .8rem; }
+.rl-reloj.vencido { color: var(--bermellon); border-color: var(--bermellon); }
+.rl-lista { list-style: none; margin: 0; padding: 0; }
+.rl-item { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr) auto; column-gap: .8rem; align-items: start; padding: .7rem 0; border-bottom: 1px solid var(--filete-2); }
+.rl-n { font-family: var(--f-display); font-style: italic; font-size: 1.35rem; color: var(--oro-texto); text-align: right; line-height: 1.2; }
+.rl-md { min-width: 0; padding-top: .1rem; }
+.rl-botones { display: inline-flex; }
+.rl-b {
+  font: inherit; font-weight: 600; width: 2.4rem; height: 2.1rem; cursor: pointer;
+  color: var(--tinta-2); background: var(--papel-hoja); border: 1px solid var(--filete);
+  transition: background .15s, color .15s, border-color .15s;
+}
+.rl-b:first-child { border-radius: 999px 0 0 999px; }
+.rl-b:last-child { border-radius: 0 999px 999px 0; margin-left: -1px; }
+.rl-b:hover { color: var(--burdeos); border-color: var(--filete-oro); }
+.rl-b[aria-pressed="true"] { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+.rl-por { grid-column: 2 / -1; margin-top: .45rem; font-size: .95rem; padding: .45rem .75rem; border-left: 2px solid var(--azul); background: var(--azul-velo); }
+.rl-veredicto { font-variant-caps: all-small-caps; letter-spacing: .06em; margin-right: .3rem; }
+.rl-veredicto .ico { font-size: .95em; }
+.rl-item.es-bien .rl-por { border-left-color: var(--oro); }
+.rl-item.es-bien .rl-veredicto { color: var(--oro-texto); }
+.rl-item.es-mal .rl-por { border-left-color: var(--bermellon); background: var(--bermellon-velo); }
+.rl-item.es-mal .rl-veredicto { color: var(--bermellon); }
+
+.dm { margin-top: 2.6rem; }
+.dm-cab { display: flex; align-items: center; gap: 1rem; }
+.dm-cab .h-seccion { flex: 1; }
+.dm-txt { color: var(--tinta-2); margin-bottom: .6rem; }
+.dm-lista { list-style: none; margin: 0; padding: 0; }
+.dm-item { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: .8rem; padding: .6rem 0; border-bottom: 1px solid var(--filete-2); }
+.dm-n { font-family: var(--f-display); font-style: italic; font-size: 1.35rem; color: var(--burdeos); text-align: right; line-height: 1.2; }
+.dm-cuerpo { min-width: 0; }
+.dm-tit { font-weight: 600; }
+.dm.tapado .dm-resto { visibility: hidden; }
+.dm.tapado .dm-item:hover .dm-resto { visibility: visible; }
+
+.ck { margin-top: 2.6rem; }
+.ck-lista { list-style: none; margin: 0; padding: 0; }
+.ck-item { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: .6rem; padding: .5rem 0; border-bottom: 1px solid var(--filete-2); cursor: pointer; }
+.ck-in { accent-color: var(--burdeos); width: 1.05rem; height: 1.05rem; margin-top: .3rem; }
+.ck-item:has(.ck-in:checked) span { color: var(--tinta-3); text-decoration: line-through; text-decoration-color: var(--filete-oro); }
+
+@media (max-width: 760px) {
+  .pr-evid-fila, .pr-rank-n { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
+  .pr-arq { grid-template-columns: minmax(0, 1fr); }
+  .rl-item { grid-template-columns: 1.7rem minmax(0, 1fr); }
+  .rl-botones { grid-column: 2; margin-top: .4rem; }
+  .rl-por { grid-column: 1 / -1; }
+}
+
+/* Botones de la barra del test relámpago y de las demostraciones. */
+.rl-comenzar, .rl-limpiar, .rl-todas, .dm-tapar { white-space: nowrap; }
+.+ { min-width: 0; }
+.1} { min-width: 0; }
+.2 { min-width: 0; }
+.FALLOS { min-width: 0; }
