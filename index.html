@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dualidad · Funcional I3</title>
+<meta name="description" content="Página de estudio de la Interrogación 3 de Análisis Funcional (MAT2854, prof. Cominetti): el §3 Dualidad del apunte en cinco capítulos, el formulario legal interactivo, los ejercicios desarrollados, seis simulacros con pauta, memoria, Anki, test relámpago y fe de erratas.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F1E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="vendor/fuentes/ebgaramond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/fuentes/ebgaramond-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/fuentes/cormorantgaramond-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/portada.css">
+<link rel="stylesheet" href="css/lectura.css">
+<link rel="stylesheet" href="css/formulario.css">
+<link rel="stylesheet" href="css/ejercicios.css">
+<link rel="stylesheet" href="css/simulacros.css">
+<link rel="stylesheet" href="css/memoria.css">
+<link rel="stylesheet" href="css/anki.css">
+<link rel="stylesheet" href="css/guia.css">
+<link rel="stylesheet" href="css/figuras.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23F6F1E6'/%3E%3Cg fill='none' stroke='%23A8823C' stroke-width='5'%3E%3Crect x='22' y='22' width='56' height='56'/%3E%3Ccircle cx='50' cy='50' r='28'/%3E%3Cpath d='M50 22L78 50L50 78L22 50Z'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+
+<a class="saltar" href="#view">Saltar al contenido</a>
+
+<header id="cabecera">
+  <a class="cab-marca" href="#/" aria-label="Portada">
+    <span id="cabEmblema"></span>
+    <span class="cab-marca-txt">Análisis Funcional <span class="cab-marca-sub">· I3</span></span>
+  </a>
+  <span class="cab-corrida" id="corrida" aria-hidden="true"></span>
+  <nav class="cab-nav" aria-label="Secciones">
+    <a href="#/materia" data-pestana="materia">Materia</a>
+    <a href="#/formulario" data-pestana="formulario">Formulario</a>
+    <a href="#/ejercicios" data-pestana="ejercicios">Ejercicios</a>
+    <a href="#/simulacros" data-pestana="simulacros">Simulacros</a>
+    <a href="#/memoria" data-pestana="memoria">Memoria</a>
+    <a href="#/anki" data-pestana="anki">Anki</a>
+  </nav>
+  <button id="botonIndice" class="cab-boton cab-indice" type="button" aria-expanded="false" aria-controls="indice" title="Índice (i)">Índice</button>
+  <button id="botonTema" class="cab-boton cab-tema" type="button" aria-label="Cambiar a modo noche" title="Día o noche"></button>
+</header>
+
+<div id="indice" class="indice" hidden></div>
+
+<main id="view" tabindex="-1"></main>
+
+<footer id="colofon">
+  <div class="colofon-in">
+    <span id="colofonEmblema"></span>
+    <p class="colofon-txt">Compuesto en EB Garamond y Cormorant Garamond. Lo del apunte del profesor va en tinta; lo que añadimos, en <span class="marca-estudio">tinta azul</span>; las erratas, en bermellón.</p>
+    <p class="colofon-txt">Nada se guarda en el navegador: lo único que sobrevive a una recarga es la dirección.</p>
+  </div>
+</footer>
+
+<script>
+  /* Macros de TeX que usa el contenido: las de interr_3/notacion_I3.tex, para
+     escribir igual que en los formularios. Una nueva va aquí y en ningún otro
+     lado: pruebas/probar_contenido.py lee ESTE bloque para saber qué macros
+     existen, y falla si el contenido usa un comando que no conoce. */
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$']],
+      displayMath: [['$$', '$$']],
+      processEscapes: true,
+      macros: {
+        R: '\\mathbb{R}', N: '\\mathbb{N}', Q: '\\mathbb{Q}', C: '\\mathbb{C}', K: '\\mathbb{K}',
+        nm: ['\\lVert #1\\rVert', 1],
+        nmd: ['\\lVert #1\\rVert_*', 1],
+        nmdd: ['\\lVert #1\\rVert_{**}', 1],
+        LC: '\\mathcal{LC}', Mc: '\\mathcal{M}', Pol: '\\mathcal{P}',
+        Adh: '\\operatorname{Adh}', Int: '\\operatorname{Int}', Ker: '\\operatorname{Ker}',
+        ran: '\\operatorname{ran}', spn: '\\operatorname{span}', conv: '\\operatorname{conv}',
+        dist: '\\operatorname{dist}', diam: '\\operatorname{diam}', sgn: '\\operatorname{sgn}',
+        Gr: '\\operatorname{Gr}', id: '\\mathrm{id}',
+        dual: '^{*}', wto: '\\rightharpoonup', wsto: '\\overset{*}{\\rightharpoonup}',
+        sxd: '\\sigma(X,X^*)', sdx: '\\sigma(X^*,X)', sdd: '\\sigma(X^*,X^{**})',
+        Bs: 'B^{*}', Bss: 'B^{**}', ann: ['{#1}^{\\perp}', 1], iso: '\\cong',
+        cz: 'c_0', coo: 'c_{00}', lp: ['\\ell^{#1}', 1], uno: '\\mathbf 1',
+        eps: '\\varepsilon', imp: '\\Rightarrow', pmi: '\\Leftarrow', sii: '\\Leftrightarrow',
+        bB: '\\bar B'
+      }
+    },
+    svg: { fontCache: 'global', scale: 0.97 },
+    options: { enableMenu: false, renderActions: { addMenu: [] } },
+    startup: { typeset: false }
+  };
+</script>
+<script src="vendor/tex-svg.js" id="MathJax-script" async></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

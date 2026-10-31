@@ -1,0 +1,20 @@
+# Lo que genera build.sh: se reconstruye cuando se publique
+dist/
+
+# Empaquetados que generan las pruebas al vuelo, y sus capturas
+pruebas/bundle*.js
+pruebas/capturas/
+
+# El borrador de la conversión LaTeX → datos (herramientas/tex2js.py y
+# escribir.py lo regeneran desde interr_3/; lo que vale está en content/)
+herramientas/borrador/
+
+# Python
+__pycache__/
+
+# Permisos de Claude Code, propios de esta máquina
+.claude/settings.local.json
+
+# vendor/ y pdf/ SÍ se versionan: MathJax y las fuentes van dentro a
+# propósito (la página no depende de ningún CDN), y los PDF son los del
+# usuario (nada del profesor ni de Conway).

@@ -1,0 +1,109 @@
+/* ============================================================
+   guia.css — las páginas de la guía: el plan (almanaque), la
+   biblioteca (estante), la fe de erratas, el pronóstico y el test
+   relámpago.
+   ============================================================ */
+
+/* ------------------------------------------------------------ el plan: almanaque */
+
+.plan { max-width: 58rem; }
+.almanaque { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.2rem; }
+.dia {
+  display: grid;
+  grid-template-columns: 4.6rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: .9rem 1.1rem 1rem .9rem;
+  border: 1px solid var(--filete);
+  border-radius: var(--radio);
+  background: var(--papel-hoja);
+  position: relative;
+}
+.dia-fecha { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: .15rem; }
+.dia-sem, .dia-mes { font-variant-caps: all-small-caps; letter-spacing: .1em; color: var(--tinta-3); font-size: .98rem; line-height: 1.1; }
+.dia-num { font-family: var(--f-display); font-size: 2.6rem; line-height: 1; color: var(--tinta); font-variant-numeric: lining-nums; }
+.dia-cab { display: flex; align-items: baseline; gap: .7rem; margin-bottom: .25rem; flex-wrap: wrap; }
+.dia-tipo { color: var(--oro-texto); }
+.dia-horas { color: var(--tinta-3); font-style: italic; font-size: .93rem; }
+.dia-hoy { margin-left: auto; color: var(--burdeos); font-variant-caps: all-small-caps; letter-spacing: .1em; font-weight: 600; }
+.dia-md { font-size: .98rem; }
+.dia-ir { margin-top: .45rem; }
+.dia.tipo-simulacro .dia-tipo { color: var(--burdeos); }
+.dia.tipo-prueba { border-color: var(--burdeos); background: var(--burdeos-velo); }
+.dia.tipo-prueba .dia-num { color: var(--burdeos); }
+.dia.est-paso { opacity: .62; }
+.dia.est-paso .dia-num { text-decoration: line-through; text-decoration-color: var(--filete-oro); text-decoration-thickness: 1px; }
+.dia.est-hoy { border-color: var(--burdeos); box-shadow: var(--sombra); }
+.dia.est-hoy .dia-num { color: var(--burdeos); }
+.dia.est-hoy .dia-fecha::after {
+  content: '';
+  position: absolute;
+  left: .55rem;
+  top: 1.15rem;
+  width: 3.9rem;
+  height: 3.9rem;
+  border: 1.5px solid var(--burdeos);
+  border-radius: 50%;
+  transform: rotate(-8deg) scaleX(1.08);
+  opacity: .75;
+}
+
+.plan-dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; margin-top: 2.4rem; }
+.plan-caja { border-top: 1px solid var(--filete-oro); padding-top: .8rem; }
+.plan-caja-tit { font-family: var(--f-display); font-size: 1.45rem; font-weight: 500; margin-bottom: .5rem; }
+.plan-lista { margin: 0; padding-left: 1.3rem; }
+.plan-lista li + li { margin-top: .45rem; }
+.plan-lista li::marker { color: var(--oro-texto); font-family: var(--f-display); font-style: italic; }
+
+/* ------------------------------------------------------------ la biblioteca */
+
+.biblioteca { max-width: 62rem; }
+.estante { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 2.2rem; }
+.libro { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+.libro-tapa {
+  display: block;
+  border: 1px solid var(--filete);
+  box-shadow: var(--sombra);
+  background: #fff;
+  transition: transform .25s;
+  line-height: 0;
+}
+.libro-tapa:hover { transform: translateY(-3px) rotate(-.6deg); }
+.libro-tapa img { width: 100%; height: auto; display: block; }
+.libro-tit { font-family: var(--f-display); font-size: 1.6rem; font-weight: 500; line-height: 1.1; }
+.libro-pags { color: var(--oro-texto); display: block; margin: .2rem 0 .4rem; }
+.libro-sub { color: var(--tinta-2); font-size: .98rem; }
+.libro-acc { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+
+/* ------------------------------------------------------------ fe de erratas */
+
+.erratas { max-width: 50rem; }
+.fe { list-style: none; margin: 0; padding: 0; }
+.fe-item { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 1rem; padding: 1.3rem 0; border-bottom: 1px solid var(--filete-2); }
+.fe-item:first-child { border-top: 1px solid var(--filete-oro); }
+.fe-num { font-family: var(--f-display); font-style: italic; font-size: 2.4rem; color: var(--bermellon); line-height: 1; text-align: right; }
+.fe-tit { font-size: 1.22rem; font-weight: 500; margin-bottom: .6rem; }
+.errata-donde { font-variant-caps: all-small-caps; letter-spacing: .07em; font-weight: 600; font-variant-numeric: lining-nums; }
+.fe-tabla { margin: 0; }
+.fe-fila { display: grid; grid-template-columns: 7.4rem minmax(0, 1fr); gap: .9rem; padding: .35rem 0; }
+.fe-fila dt { font-variant-caps: all-small-caps; letter-spacing: .08em; color: var(--tinta-2); font-weight: 500; }
+.fe-fila dd { margin: 0; min-width: 0; }
+.fe-dice dd { color: var(--tinta-2); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--bermellon) 55%, transparent); text-decoration-thickness: 1px; }
+.fe-dice dd mjx-container { text-decoration: none; }
+.fe-debe dt { color: var(--burdeos); }
+.fe-contra dt { color: var(--bermellon); }
+.fe-contra dd { background: var(--bermellon-velo); padding: .3rem .6rem; border-radius: 2px; }
+.fe-tipo td:first-child { white-space: nowrap; }
+.fe-dif { padding-left: 1.2rem; }
+.fe-dif li + li { margin-top: .5rem; }
+.fe-dif li::marker { color: var(--oro); }
+
+/* ------------------------------------------------------------ pantallas angostas */
+
+@media (max-width: 760px) {
+  .almanaque, .plan-dos, .estante { grid-template-columns: minmax(0, 1fr); }
+  .dia { grid-template-columns: 3.8rem minmax(0, 1fr); gap: .7rem; padding: .8rem .85rem; }
+  .dia.est-hoy .dia-fecha::after { left: .4rem; width: 3.3rem; height: 3.3rem; }
+  .libro { grid-template-columns: 7rem minmax(0, 1fr); }
+  .fe-item { grid-template-columns: 2.2rem minmax(0, 1fr); gap: .6rem; }
+  .fe-fila { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
+}
