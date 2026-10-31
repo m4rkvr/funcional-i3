@@ -200,7 +200,5 @@
 
 /* Botones de la barra del test relámpago y de las demostraciones. */
 .rl-comenzar, .rl-limpiar, .rl-todas, .dm-tapar { white-space: nowrap; }
-.+ { min-width: 0; }
-.1} { min-width: 0; }
 .2 { min-width: 0; }
 .FALLOS { min-width: 0; }

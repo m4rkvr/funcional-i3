@@ -40,7 +40,7 @@ export function vistaPronostico(host, ancla) {
 
     <section id="ranking">
       <h2 class="h-seccion"><span class="h-seccion-num">III</span>Ranking de lo esperable</h2>
-      <ol class="pr-rank">${RANKING.map((r, i) => `<li class="pr-rank-n nivel-${i + 1}">
+      <ol class="pr-rank">${RANKING.map((r, i) => `<li class="pr-rank-n nivel-${i+1}">
         <span class="pr-rank-etq">${r.nivel}</span>
         <ul class="pr-rank-lista">${r.items.map(x => `<li>${mdInline(x)}</li>`).join('')}</ul>
       </li>`).join('')}</ol>
