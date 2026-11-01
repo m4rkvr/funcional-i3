@@ -20,6 +20,7 @@ import { RELAMPAGO } from '../../content/guia.js';
 import { ERRATAS } from '../../content/erratas.js';
 import { emblema } from './ornamentos.js';
 import { titular } from './comun.js';
+import { portada as sonarPortada } from '../sonido/interfaz.js';
 
 function cuentaHTML() {
   const d = diasQueFaltan();
@@ -102,5 +103,7 @@ export function vistaPortada(host) {
     <p class="po-pie">Prof. ${CURSO.profesor} · ayudante ${CURSO.ayudante} · ${mdInline(CURSO.alcance)}</p>
   </div>`;
 
+  /* El emblema se dibuja a trazos: suena con él (si el audio ya despertó). */
+  sonarPortada();
   tipografiar([host]);
 }

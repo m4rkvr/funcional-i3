@@ -19,6 +19,9 @@ página (`index.html` + `js/app.js`):
      (k-${b.kind}) se comprueban por prefijo.
   5. Todo lo que enlaza index.html y cada hoja (url(), fuentes) existe en
      disco, resuelto desde el sitio de cada archivo.
+  6. Con `import * as X`, todo `X.algo` que se usa existe como export del
+     módulo (un `ui.clci()` mal escrito no lo vería nadie: el sonido
+     simplemente no sonaría).
 
     python3 pruebas/probar_modulos.py
 """
@@ -157,8 +160,29 @@ for app in APPS:
                 fallos.append(f'{c} carga {ref}, que no existe')
 
 
+# 6 ---------------------------------------------------------------- import * as X: X.algo existe
+ESTRELLA = re.compile(r"""^\s*import\s+\*\s+as\s+([A-Za-z_$][\w$]*)\s+from\s*['"]([^'"]+)['"]""", re.M)
+n_estrella = 0
+for f in JS:
+    src = leer(f)
+    codigo = re.sub(r'/\*[\s\S]*?\*/', ' ', src)                 # sin comentarios,
+    codigo = re.sub(r'(?m)^\s*//.*$', ' ', codigo)
+    codigo = IMPORT.sub(' ', codigo)                                  # sin los imports
+    codigo = re.sub(r"'(?:[^'\\\n]|\\.)*'|\"(?:[^\"\\\n]|\\.)*\"", "''", codigo)   # y sin cadenas
+    for m in ESTRELLA.finditer(src):
+        alias = m.group(1)
+        destino = os.path.normpath(os.path.join(os.path.dirname(f), m.group(2)))
+        if not os.path.exists(os.path.join(RAIZ, destino)):
+            continue                    # ya lo avisó el chequeo 2
+        exports = set(EXPORTA.findall(leer(destino)))
+        for uso in sorted(set(re.findall(r'(?<![\w$.])' + re.escape(alias) + r'\.([A-Za-z_$][\w$]*)', codigo))):
+            n_estrella += 1
+            if uso not in exports:
+                fallos.append(f'{f}: usa {alias}.{uso}, que {destino} no exporta')
+
+
 for app in APPS:
-    print(f'módulos [{app["nombre"]}]: {app["n_modulos"]} módulos, {app["n_clases"]} clases, {len(app["css"])} hojas')
+    print(f'módulos [{app["nombre"]}]: {app["n_modulos"]} módulos, {app["n_clases"]} clases, {len(app["css"])} hojas, {n_estrella} usos de import *')
 for f in fallos:
     print('  FALLO', f)
 print('OK' if not fallos else f'{len(fallos)} FALLOS')

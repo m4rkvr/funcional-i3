@@ -67,6 +67,7 @@
   --menta-texto:#9BF0C6;
   --panel:      #43C58E;   /* el panel macizo de las definiciones */
   --sobre-panel:#04140C;   /* texto sobre ese panel (9:1) */
+  --sobre-verde:#0B0F0D;   /* texto sobre un relleno de acento —botón, chip, selección— (10:1) */
 
   /* El único azul: las notas de estudio (lo que no es del profesor) */
   --azul:       #8CC8EA;   /* (10:1) */
@@ -120,6 +121,7 @@
   --menta-texto:#0A6B42;
   --panel:      #3DBB85;
   --sobre-panel:#04140C;
+  --sobre-verde:#F3F6F1;   /* de día el verde es oscuro: el texto encima, claro (5,2:1) */
   --azul:       #1C5A88;   /* (7:1) */
   --alerta:     #B8204A;   /* (6:1) */
   --verde-velo:  rgba(10, 117, 71, .07);

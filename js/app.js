@@ -10,6 +10,9 @@
    en curso, las secciones como pestañas del póster) y un ÍNDICE que se
    abre sobre la página, con puntos guía. Y el tema: oscuro siempre, como
    las otras dos páginas; el botón fija la versión clara hasta recargar.
+   El sonido (js/sonido/, de la versión Duna de integracion-i3) se
+   engancha aquí: sonido/mando.js pone el botón, el primer gesto y los
+   clics; las vistas piden sus sonidos propios a sonido/interfaz.js.
 
    Nada se guarda: ni almacenamiento del navegador ni cookies. Lo único
    que sobrevive a una recarga es el hash (el cronómetro de los
@@ -22,6 +25,8 @@ import { REFS } from '../content/index.js';
 import { emblema, icono } from './views/ornamentos.js';
 import { indiceHTML } from './views/indice.js';
 import { activarPrevias } from './views/previa.js';
+import { instalarSonido, sonarRuta } from './sonido/mando.js';
+import * as ui from './sonido/interfaz.js';
 
 import { vistaPortada } from './views/portada.js';
 import { vistaMateria, vistaParte } from './views/materia.js';
@@ -56,17 +61,20 @@ function pintarBotonTema() {
 function cambiarTema() {
   document.documentElement.setAttribute('data-tema', temaActual() === 'noche' ? 'dia' : 'noche');
   pintarBotonTema();
+  ui.tema(temaActual() === 'dia');
 }
 
 /* ------------------------------------------------------------ índice */
 
-function abrirIndice(abrir) {
+/* `sonar = false` cuando lo cierra una navegación: ahí ya suena el cambio de página. */
+function abrirIndice(abrir, sonar = true) {
   const ind = document.getElementById('indice');
   const boton = document.getElementById('botonIndice');
   if (!ind || !boton) return;
   const ya = !ind.hidden;
   const quiero = abrir === undefined ? !ya : abrir;
   if (quiero === ya) return;
+  if (sonar) { if (quiero) ui.abrir(); else ui.cerrar(); }
   if (quiero) {
     ind.innerHTML = indiceHTML();
     ind.hidden = false;
@@ -99,7 +107,7 @@ function marcarActiva() {
 function montar(fn) {
   return (args) => {
     const v = vista();
-    abrirIndice(false);
+    abrirIndice(false, false);
     v.innerHTML = '';
     v.classList.remove('entrando');
     marcarActiva();
@@ -175,13 +183,13 @@ function arrancar() {
   const ind = document.getElementById('indice');
   if (ind) ind.addEventListener('click', ev => {
     const a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
-    if (a) abrirIndice(false);
+    if (a) abrirIndice(false, false);
   });
   window.addEventListener('keydown', atajos);
-
+  instalarSonido();
 
   activarPrevias();
-  router.onCambio(marcarActiva);
+  router.onCambio(r => { marcarActiva(); sonarRuta(r); });
   router.iniciar();
 }
 

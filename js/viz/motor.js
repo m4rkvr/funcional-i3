@@ -25,10 +25,15 @@
        movimiento reducido (preferencia del sistema o la clase `calma` de Duna);
      · una animación se detiene si el lector toca un control, si la figura sale
        de pantalla o si la vista se desmonta (el bucle comprueba isConnected);
-     · tocar la figura con el dedo no secuestra el scroll vertical.
+     · tocar la figura con el dedo no secuestra el scroll vertical;
+     · los controles suenan (sonido/interfaz.js): cada deslizador recorre
+       dos octavas del modo, cada opción tiene su nota, y una animación que
+       el lector pone en marcha sube por la escala con su avance (el
+       autoplay, que llega sin que nadie lo pida, va callado).
    ============================================================ */
 
 import { clamp, enLog, esc, rotulo } from './util.js';
+import * as ui from '../sonido/interfaz.js';
 
 let contador = 0;
 
@@ -217,6 +222,13 @@ export function montar(host, def, opciones = {}) {
     sincronizar();
   }
 
+  /* Una animación que puso el lector sube por el modo con su avance (0..1). */
+  function sonarAvance(u) {
+    if (!anim || !anim.sonar) return;
+    const gr = Math.round(14 * clamp(u, 0, 1));
+    if (gr !== anim.gr) { anim.gr = gr; ui.paso(gr); }
+  }
+
   function cuadro(ts) {
     raf = 0;
     if (!jugando || !vivo) return;
@@ -231,6 +243,8 @@ export function montar(host, def, opciones = {}) {
         e[c.id] = Math.min(e[c.id] + 1, limite(c, e, 'max'));
         aplicar(c.id);
         fin = e[c.id] >= limite(c, e, 'max');
+        const a = limite(c, e, 'min'), b = limite(c, e, 'max');
+        sonarAvance(b > a ? (e[c.id] - a) / (b - a) : 1);
       }
     } else {
       const u = clamp((ts - anim.t0) / ((play.seg || 6) * 1000), 0, 1);
@@ -240,8 +254,9 @@ export function montar(host, def, opciones = {}) {
       e[c.id] = c.curva === 'log' ? enLog(d, h, k) : d + (h - d) * k;
       if (c.tipo === 'entero') e[c.id] = Math.round(e[c.id]);
       aplicar(c.id);
+      sonarAvance(k);
       fin = u >= 1;
-      if (fin && play.bucle) { anim.t0 = null; fin = false; }
+      if (fin && play.bucle) { anim.t0 = null; fin = false; anim.sonar = false; }
     }
     if (fin) { jugando = false; anim = null; }
     dibujar();
@@ -272,6 +287,8 @@ export function montar(host, def, opciones = {}) {
     if (!c || (c.tipo !== 'rango' && c.tipo !== 'entero')) return;
     if (jugando) detener();
     e[id] = c.tipo === 'entero' ? Number(t.value) : deValor(c, e, Number(t.value));
+    const a = Number(t.min) || 0, b = Number(t.max) || 1000;
+    ui.deslizar(b > a ? (Number(t.value) - a) / (b - a) : 0);
     cambio(id);
   });
 
@@ -280,14 +297,19 @@ export function montar(host, def, opciones = {}) {
     const id = t && t.dataset && t.dataset.c;
     if (!id) return;
     const c = controlDe(id);
-    if (c && c.tipo === 'interruptor') { e[id] = !!t.checked; cambio(id); }
+    if (c && c.tipo === 'interruptor') { e[id] = !!t.checked; ui.interruptor(!!t.checked); cambio(id); }
   });
 
   host.addEventListener('click', ev => {
     const t = ev.target && ev.target.closest ? ev.target.closest('button') : null;
     if (!t) return;
-    if (t.classList.contains('fg-play')) { reproducir(); return; }
+    if (t.classList.contains('fg-play')) {
+      reproducir();
+      if (jugando) { anim.sonar = true; ui.reproducir(); } else ui.pausa();
+      return;
+    }
     if (t.classList.contains('fg-reiniciar')) {
+      ui.rebobinar();
       detener();
       Object.assign(e, def.inicial());
       cambio('*');
@@ -298,13 +320,16 @@ export function montar(host, def, opciones = {}) {
       if (!c) return;
       if (jugando) detener();
       e[c.id] = t.dataset.o;
+      ui.elegir(Math.max(0, c.opciones.findIndex(([v]) => String(v) === t.dataset.o)));
       cambio(c.id);
     } else if (t.dataset.b) {                            // «boton» o «botones»
       const c = controlDe(t.dataset.b);
       if (!c) return;
       if (jugando) detener();
-      if (c.tipo === 'botones') c.alElegir(e, t.dataset.o);
-      else c.accion(e);
+      if (c.tipo === 'botones') {
+        ui.elegir(Math.max(0, c.opciones.findIndex(([v]) => String(v) === t.dataset.o)));
+        c.alElegir(e, t.dataset.o);
+      } else { ui.clic(); c.accion(e); }
       cambio(c.id);
     }
   });
@@ -324,6 +349,7 @@ export function montar(host, def, opciones = {}) {
       if (jugando) detener();
       if (svg.setPointerCapture && ev.pointerId !== undefined) { try { svg.setPointerCapture(ev.pointerId); } catch (err) { /* da igual */ } }
       svg.classList.add('fg-arrastrando');
+      ui.agarrar();
       ev.preventDefault();
       def.arrastre.mover(e, x, y, ctx);
       cambio('arrastre');
@@ -338,6 +364,7 @@ export function montar(host, def, opciones = {}) {
       if (!arrastrando) return;
       arrastrando = false;
       svg.classList.remove('fg-arrastrando');
+      ui.soltar();
       if (def.arrastre.fin) def.arrastre.fin(e);
       cambio('arrastre');
     };

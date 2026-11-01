@@ -11,6 +11,8 @@ y su versión compacta; **6 simulacros** con cronómetro y pauta; una sección
 de **memoria** que junta los 38 ejercicios y problemas por jugada; un
 **Anki**; el **pronóstico** de la prueba; un **test relámpago** de 26
 verdadero o falso; la **fe de erratas** del apunte y el **plan** día a día.
+Y **sonido**: un ambiente espacial de fondo y un efecto para cada cosa que
+se toca, sintetizados en el momento, sin un solo archivo de audio.
 
 **En línea:** <https://funcional-i3.pages.dev>. El código vive en un repo
 privado, `m4rkvr/funcional-i3`; cómo se publicó y cómo comprobarlo:
@@ -20,11 +22,12 @@ Hermana de `integracion-i3` (en violeta) e `integracion-i2` (en naranja): la
 misma arquitectura (HTML + CSS + módulos ES, router por hash, contenido como
 datos, nada se guarda) y la misma piel de **póster de ciencia ficción retro**
 —fondo casi negro con estrellas y grano, Space Grotesk, Space Mono y
-Righteous—, esta vez en **verde**. Una sola versión (aquí no hay Duna).
+Righteous—, esta vez en **verde**. Una sola versión (aquí no hay Duna),
+pero con el motor de sonido de Duna (`js/sonido/`).
 
 ```
 ./start.sh                        # sirve en 127.0.0.1:8793 y abre el navegador (NO_ABRIR=1 para no abrirlo)
-bash pruebas/probar.sh            # las cuatro suites (la del navegador tarda ~1,5 min)
+bash pruebas/probar.sh            # las cinco suites (la del navegador tarda ~2 min)
 bash build.sh                     # deja en dist/ exactamente lo que se publica
 # con start.sh corriendo:
 #   http://127.0.0.1:8793/pruebas/galeria.html            todas las figuras sueltas
@@ -154,6 +157,72 @@ de la página (va con `max-width: 100%`), y una grilla de una columna
 implícita crece con la fórmula más ancha (van con `minmax(0, 1fr)` y las
 `auto-fill` con `minmax(min(Xrem, 100%), 1fr)`).
 
+La cabecera se aligera por tramos para caber siempre (la prueba del
+navegador la mide de 1440 a 360 px): bajo 1360 px se va la línea corrida;
+bajo 1280, el nombre del botón de sonido (quedan sus barras); entre 961 y
+1180, el nombre de la marca (queda el emblema); bajo 960, las pestañas
+(queda el Índice); en el teléfono la marca dice «Funcional».
+
+### El sonido (`js/sonido/`)
+
+El motor es el de la versión Duna de `integracion-i3` (`motor.js`,
+`ambiente.js`, `interfaz.js`, `medir.js`), con la misma regla: **cero
+archivos**. Todo son osciladores, ruido, filtros y envolventes de Web Audio,
+por dos buses (ambiente e interfaz), una reverb de impulso sintético y un
+limitador al final.
+
+- **Cuándo suena.** El navegador no deja sonar nada antes de un gesto: el
+  primer toque, clic o tecla despierta el audio y arranca el ambiente, que
+  aparece en unos 8 s (como en Duna, encendido al entrar). El botón de la
+  cabecera, o la tecla **S**, pasa por tres estados: **Sonido** (ambiente y
+  efectos) → **Efectos** (sin ambiente) → **Silencio**. Sus cuatro barras
+  son el espectro real de la salida, de grave a agudo; con el ratón encima
+  sale el volumen. Con la pestaña oculta el audio se suspende. Nada se
+  guarda: al recargar vuelve a «Sonido» y al 70 %.
+- **Una sola escala: Re dórico.** El ambiente y cada efecto salen de
+  `escala.js`, así que un clic nunca desafina contra el acorde que esté
+  sonando. El dórico es el único modo que es **su propio espejo** (T S T T T
+  S T se lee igual al revés): reflejar una melodía en torno a un Re da otra
+  del mismo modo, como un espacio reflexivo es su bidual. Eso es `dual()`, y
+  de ahí salen las parejas: cerrar es el dual de abrir, pausa el de
+  reproducir, entregar el de comenzar, y **mal el de bien**: el espejo de una
+  tríada mayor (Sol Si Re) es una menor (La Fa Re).
+- **El ambiente**, una estación a la deriva: un colchón de sintetizador lento
+  (Rem9 → Fa maj7 → Do add9 → Sol/Re, 24 s cada acorde y 8 s de fundido, el
+  Mi4 en los cuatro), estrellas de campana FM que pasean por la pentatónica
+  menor de Re con eco, un ping de sonar cada minuto más o menos y ruido rosa
+  que deriva muy despacio. Leyendo 25 s en la misma página baja un poco;
+  al navegar vuelve.
+- **Los efectos**, con timbre de sintetizador de los setenta (una FM breve,
+  8 ms de ataque) y un clic que es sobre todo tecla:
+  - **navegar**: aire que cruza hacia donde se va, con la nota de la sección;
+  - **abrir y cerrar** un desplegable, el índice o una pauta;
+  - **pasar el ratón** por pestañas, puertas, índice o mapa: una nota por
+    puerta, que sube lista abajo;
+  - **Anki**: voltear, bien, mal, barajar, y un logro al terminar la ronda;
+  - **relámpago**: bien o mal al responder;
+  - **simulacros**: comenzar, entregar, un aviso a los 10 minutos y la
+    alarma al vencer, que es lo más fuerte de la página;
+  - **tapar y destapar**, cada casilla del checklist (la última, un logro),
+    el tema claro u oscuro, y una tecla suave al escribir en «Si piden»;
+  - **las figuras**: cada deslizador recorre dos octavas del modo, cada
+    opción tiene su nota, agarrar y soltar un punto suenan, y una animación
+    que el lector pone en marcha sube por la escala con su avance (el
+    autoplay, que llega sin que nadie lo pida, va callado);
+  - **la portada**: una nota por cada trazo del emblema.
+
+  Ninguna ráfaga amontona más de 12 sonidos en medio segundo.
+- **Medido, no oído.** `medir.js` renderiza sin altavoces
+  (`OfflineAudioContext`) y la prueba del navegador lo exige en cada corrida.
+  Al 70 %, el ambiente queda en **−33,5 dBFS RMS** (el de Duna, −31), nada
+  recorta y el pico del guion es −14 dBFS. Lo que importa de un efecto es
+  cuánto sobresale del ambiente en lo que reproduce un parlante de portátil:
+  se mide por bandas de octava de 250 Hz a 8 kHz, en ventanas de 50 ms. Van
+  de **+4 dB** (el tic de un deslizador) a **+28 dB** (la alarma); un clic,
+  +19. La primera versión tenía el 63 % de la energía del ambiente bajo
+  100 Hz, donde un portátil no llega, y un clic que era casi todo golpe
+  grave: inaudible.
+
 ## La materia
 
 Cinco capítulos, I–V = §3.1–§3.5 del apunte: **I** el espacio dual de un
@@ -265,14 +334,15 @@ una autocorrección por partes y la nota estimada (escala 1–7 al 60 %).
 
 ## Pruebas
 
-`bash pruebas/probar.sh` corre cuatro suites (en Linux; el motor es `node`):
+`bash pruebas/probar.sh` corre cinco suites (en Linux; el motor es `node`):
 
 - **probar_modulos.py** — estática: nada guarda estado, todo import existe,
   no hay `${` en los textos ni `\` en una cadena entre comillas (fuera de
   `String.raw` JavaScript se come la barra), toda clase que pinta el JS tiene
-  CSS y todo lo enlazado desde `index.html` y los CSS existe. (El motor solo
-  entiende `export const/function/class` y `export default`: nada de
-  `export { … }`.)
+  CSS, todo lo enlazado desde `index.html` y los CSS existe, y con
+  `import * as X` todo `X.algo` es un export de verdad (un `ui.voltaer()` no
+  sonaría, sin avisar). (El motor solo entiende `export const/function/class`
+  y `export default`: nada de `export { … }`.)
 - **probar_contenido.py** — carga `content/` con `pruebas/motor.py` y exige
   el **canon** del §3 (Def 3.1, Teo 3.1–3.17, Cor 3.1–3.12, Prop 3.1–3.10 y
   Lema 3.1–3.4: 44 resultados) una vez y en orden; que todo `[[…]]`,
@@ -297,6 +367,16 @@ una autocorrección por partes y la nota estimada (escala 1–7 al 60 %).
   contra sus fórmulas, el testigo de $\|\psi_n-\delta_1\|_*$ cerca de 2;
   Mazur exacto; $1-2^{-N}$ y $f(x_k)=1-1/k$; la vecindad débil contiene su
   núcleo, de dimensión $3-k$.
+- **probar_sonido.py** — el sonido contra un `AudioContext` de mentira que
+  apunta el grafo (de `probar_duna_sonido.py`): nada existe antes del primer
+  gesto; buses, reverb y limitador en su sitio; el ambiente y cada uno de los
+  30 efectos por su bus y contados; toda fuente con su stop; ninguna
+  automatización inválida ni ganancia de señal > 1; el límite de voces; el
+  silencio y el volumen; el dórico como su propio espejo y cada pareja como
+  motivo y dual; **ninguna frecuencia fuera de Re dórico** (y las estrellas
+  en su pentatónica); 9 acordes en 200 s, en el orden del colchón; medir no
+  toca el sonido real; los tres estados del botón; y el aire de navegar
+  cruza hacia donde se va.
 - **navegador.cjs** — Chromium de verdad (Playwright 1.49.1 de la caché de
   npx): las 33 rutas sin errores de consola, sin `mjx-merror`, sin `$`
   sueltos ni `undefined`/`NaN`; **todo enlace interno** (≈280) lleva a algo
@@ -305,8 +385,14 @@ una autocorrección por partes y la nota estimada (escala 1–7 al 60 %).
   router—; las 11 figuras se montan al acercarse; las fuentes cargan; el
   reloj de un simulacro sobrevive a recargar y no deja ver pautas; el frente
   del Anki no delata la respuesta; el buscador de «Si piden» filtra; el
-  relámpago corrige; y a **390 px**, con todo lo plegado abierto, ninguna
-  pantalla desborda. `--rapido` se salta esto último.
+  relámpago corrige; la cabecera cabe de 1440 a 360 px; el **sonido**: nada
+  antes del primer gesto, el primero despierta audio y ambiente, el botón y
+  la tecla S pasan por sus tres estados, usar la página de verdad (pestañas,
+  Anki, índice, tema, relámpago, un desplegable, una figura) hace sonar lo
+  que debe, y los niveles medidos caen en su sitio (nada recorta, ambiente
+  entre −38 y −29 dBFS, cada efecto ≥ +3 dB sobre él y la alarma lo que más);
+  y a **390 px**, con todo lo plegado abierto, ninguna pantalla desborda.
+  `--rapido` se salta esto último.
 
 `pruebas/motor.py` ordena los módulos solo, siguiendo los imports: no hay
 una lista a mano que actualizar.

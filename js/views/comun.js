@@ -7,6 +7,7 @@
    ============================================================ */
 
 import { emblema } from './ornamentos.js';
+import { destello } from '../sonido/interfaz.js';
 
 /**
  * La pantalla de «esto no existe». Un enlace viejo o mal copiado tiene
@@ -41,6 +42,7 @@ export function resaltar(host, id) {
   el.classList.remove('destello');
   void el.offsetWidth;
   el.classList.add('destello');
+  destello();
   setTimeout(() => el.classList.remove('destello'), 2200);
   return true;
 }

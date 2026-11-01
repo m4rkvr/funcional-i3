@@ -24,6 +24,7 @@ import { pasosHTML, chipsMateria } from './bloques.js';
 import { noEncontrado, resaltar, titular } from './comun.js';
 import { ponerUbicaciones } from './cajas.js';
 import { icono } from './ornamentos.js';
+import * as ui from '../sonido/interfaz.js';
 
 const ROMANOS = ['', 'I', 'II', 'III', 'IV', 'V', 'VI'];
 const ARQUETIPOS = { P1: 'teoría guiada', P2: 'cálculo concreto', P3: 'estructural o aplicado' };
@@ -176,6 +177,9 @@ function arrancarReloj(host, t0, minutos) {
   const barra = host.querySelector('.cronometro');
   if (!caja || !barra) return;
   const limite = minutos * 60;
+  /* Avisa al entrar en los últimos diez minutos y al vencer, con la página
+     abierta; recargar en medio no lo repite. */
+  let fase = null;
   const tic = () => {
     if (!caja.isConnected) { clearInterval(id); return; }
     const usado = (Date.now() - t0) / 1000;
@@ -183,6 +187,9 @@ function arrancarReloj(host, t0, minutos) {
     caja.textContent = resta >= 0 ? reloj(resta) : '+' + reloj(-resta);
     barra.classList.toggle('vencido', resta < 0);
     barra.classList.toggle('ultimo', resta >= 0 && resta < 600);
+    const ahora = resta < 0 ? 'vencido' : resta < 600 ? 'ultimo' : 'normal';
+    if (fase && ahora !== fase) { if (ahora === 'vencido') ui.alarma(); else if (ahora === 'ultimo') ui.aviso(); }
+    fase = ahora;
   };
   const id = setInterval(tic, 1000);
   tic();
@@ -242,13 +249,16 @@ export function vistaSimulacro(host, id, params = {}) {
 
   const ir = (q) => router.navegar(`/simulacros/${s.id}${q}`, true);
   const bC = host.querySelector('.sim-comenzar');
-  if (bC) bC.addEventListener('click', () => ir(`?t0=${Date.now()}`));
+  if (bC) bC.addEventListener('click', () => { ui.comenzar(); ir(`?t0=${Date.now()}`); });
   const bE = host.querySelector('.sim-entregar');
   if (bE) bE.addEventListener('click', () => {
-    if (!window.confirm || window.confirm('¿Entregar? Se destapan las pautas.')) ir(`?fin=${Math.round((Date.now() - t0) / 1000)}`);
+    if (!window.confirm || window.confirm('¿Entregar? Se destapan las pautas.')) {
+      ui.entregar();
+      ir(`?fin=${Math.round((Date.now() - t0) / 1000)}`);
+    }
   });
   const bO = host.querySelector('.sim-otra');
-  if (bO) bO.addEventListener('click', () => ir(''));
+  if (bO) bO.addEventListener('click', () => { ui.rebobinar(); ir(''); });
 
   if (modo === 'prueba') arrancarReloj(host, t0, s.minutos);
   if (modo === 'entregado') {

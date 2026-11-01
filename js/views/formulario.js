@@ -24,6 +24,7 @@ import { resultadoHTML } from './bloques.js';
 import { titular, resaltar } from './comun.js';
 import { ponerUbicaciones } from './cajas.js';
 import { icono } from './ornamentos.js';
+import * as ui from '../sonido/interfaz.js';
 
 const COLUMNA = { izq: 'columna izquierda', der: 'columna derecha' };
 
@@ -149,10 +150,12 @@ export function vistaFormulario(host, id) {
   if (bHot) bHot.addEventListener('click', () => {
     const on = raiz.classList.toggle('solo-hot');
     bHot.setAttribute('aria-pressed', String(on));
+    ui.interruptor(on);
   });
   if (bTapar) bTapar.addEventListener('click', () => {
     const on = raiz.classList.toggle('tapado');
     bTapar.setAttribute('aria-pressed', String(on));
+    ui.tapar(on);
     bTapar.textContent = on ? 'Destapar todo' : 'Tapar';
     if (ayuda) ayuda.hidden = !on;
     host.querySelectorAll('.f-grupo.destapada').forEach(g => g.classList.remove('destapada'));
@@ -160,7 +163,7 @@ export function vistaFormulario(host, id) {
   host.querySelectorAll('.f-grupo').forEach(g => g.addEventListener('click', ev => {
     if (!raiz.classList.contains('tapado')) return;
     if (ev.target && ev.target.closest && ev.target.closest('a')) return;
-    g.classList.toggle('destapada');
+    ui.tapar(!g.classList.toggle('destapada'));
   }));
   host.querySelectorAll('[data-salto]').forEach(a => a.addEventListener('click', ev => {
     ev.preventDefault();
@@ -171,6 +174,7 @@ export function vistaFormulario(host, id) {
   const entrada = host.querySelector('.si-piden-in');
   const nada = host.querySelector('.si-piden-nada');
   if (entrada) entrada.addEventListener('input', () => {
+    ui.escribir();
     const q = entrada.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
     let vistas = 0;
     host.querySelectorAll('.si-piden-fila').forEach(f => {

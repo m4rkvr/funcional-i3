@@ -22,6 +22,7 @@ import { grupoDe } from '../../content/memoria.js';
 import { fichaHTML } from './bloques.js';
 import { noEncontrado, titular } from './comun.js';
 import { icono } from './ornamentos.js';
+import * as ui from '../sonido/interfaz.js';
 
 const TEOREMAS = [...REFS.keys()].map(id => 'ref:' + id);
 const ENUNCIADOS = EJERCICIOS.map(e => 'ej:' + e.id).concat(PROBLEMAS.map(p => 'sim:' + p.id));
@@ -139,6 +140,7 @@ function voltear(raiz) {
   if (!mesa || !est.cola.length) return;
   est.volteada = !est.volteada;
   mesa.classList.toggle('volteada', est.volteada);
+  ui.voltear();
   const frente = mesa.querySelector('.anki-frente');
   const dorso = mesa.querySelector('.anki-dorso');
   if (frente) frente.setAttribute('aria-hidden', String(est.volteada));
@@ -150,6 +152,7 @@ function otraVez(raiz) {
   const ref = est.cola.shift();
   est.costaron.add(ref);
   est.cola.splice(Math.min(ATRAS, est.cola.length), 0, ref);
+  ui.mal();
   pintarMesa(raiz, true);
 }
 
@@ -157,11 +160,13 @@ function laSabia(raiz) {
   if (!est.volteada || !est.cola.length) return;
   const ref = est.cola.shift();
   if (!est.costaron.has(ref)) est.primera++;
+  if (est.cola.length) ui.bien(); else ui.logro();
   pintarMesa(raiz, true);
 }
 
 function deNuevo(raiz, refs) {
   nuevaRonda(refs);
+  ui.barajar();
   pintarMesa(raiz, true);
 }
 

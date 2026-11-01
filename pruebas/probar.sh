@@ -7,7 +7,7 @@
 cd "$(dirname "$0")/.." || exit 1
 
 fallo=0
-for suite in probar_modulos probar_contenido; do
+for suite in probar_modulos probar_contenido probar_sonido; do
   echo ""
   echo "── $suite"
   python3 "pruebas/$suite.py" || fallo=1

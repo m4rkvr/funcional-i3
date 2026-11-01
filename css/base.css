@@ -59,7 +59,7 @@ body::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .88  0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-::selection { background: var(--verde); color: var(--sobre-panel); }
+::selection { background: var(--verde); color: var(--sobre-verde); }
 
 a { color: var(--verde); text-decoration: none; }
 a:hover { color: var(--verde-2); }
@@ -211,9 +211,66 @@ kbd {
   font-family: var(--f-mono);
   text-transform: uppercase;
 }
-.cab-boton:hover { color: var(--sobre-panel); background: var(--verde); border-color: var(--verde); }
-.cab-boton[aria-expanded="true"] { color: var(--sobre-panel); border-color: var(--verde); background: var(--verde); }
-.cab-tema { padding: .38rem .55rem; font-size: 1.05rem; }
+.cab-boton:hover { color: var(--sobre-verde); background: var(--verde); border-color: var(--verde); }
+.cab-boton[aria-expanded="true"] { color: var(--sobre-verde); border-color: var(--verde); background: var(--verde); }
+.cab-tema { padding: 0 .55rem; font-size: 1.05rem; }
+/* Los tres botones de la cabecera, de la misma altura (y cuadrados si no llevan texto). */
+.cab-boton { min-height: 2.4rem; }
+.cab-tema, .cab-sonido-btn { min-width: 2.4rem; justify-content: center; }
+
+/* El sonido (js/sonido/mando.js): tres estados —Sonido, Efectos, Silencio—
+   y cuatro barras que son el espectro de la salida, de grave a agudo. El
+   volumen sale debajo, como un panel, para no empujar la cabecera: con el
+   ratón encima o con el foco del teclado (no tras un clic, que lo dejaría
+   colgando). Sin ratón no hace falta: el teléfono tiene sus botones. */
+.cab-sonido { position: relative; display: inline-flex; flex: none; }
+.cab-sonido-btn { gap: .55rem; }
+.barras { display: inline-flex; align-items: flex-end; gap: 2px; height: 13px; }
+.barra {
+  display: block;
+  width: 3px;
+  height: 13px;
+  background: var(--verde);
+  transform-origin: bottom;
+  transform: scaleY(.18);
+  transition: transform .08s linear;
+}
+.cab-sonido-btn:hover .barra { background: var(--sobre-verde); }
+.cab-sonido-btn.sin-ambiente .barra:nth-child(n+3) { opacity: .4; }
+.cab-sonido-btn.mudo { color: var(--crema-3); }
+.cab-sonido-btn.mudo .barra { background: var(--crema-3); transform: scaleY(.12) !important; }
+.cab-sonido-btn.mudo:hover .barra { background: var(--sobre-verde); }
+.cab-volumen {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 41;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .6rem .75rem;
+  background: var(--noche-2);
+  border: var(--filete-ancho) solid var(--linea);
+  box-shadow: var(--sombra);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity .18s, transform .18s, visibility 0s .18s;
+}
+/* El puente: bajar el ratón del botón al panel no apaga el hover. */
+.cab-volumen::before { content: ''; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
+.cab-sonido:hover .cab-volumen,
+.cab-sonido:has(:focus-visible) .cab-volumen { opacity: 1; visibility: visible; transform: none; transition: opacity .18s, transform .18s; }
+.cab-volumen-etq {
+  font-family: var(--f-mono);
+  font-size: .7rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--crema-2);
+}
+.cab-volumen input { width: 112px; accent-color: var(--verde); }
+@media (hover: none) { .cab-volumen { display: none; } }
 
 /* ------------------------------------------------------------ el índice (tabla de contenidos) */
 
@@ -334,12 +391,12 @@ body.en-portada #view { padding-top: 0; }
   font-family: var(--f-mono);
   text-transform: uppercase;
 }
-.btn:hover { background: var(--verde); border-color: var(--verde); color: var(--sobre-panel); }
+.btn:hover { background: var(--verde); border-color: var(--verde); color: var(--sobre-verde); }
 .btn:active { transform: translateY(1px); }
-.btn.lleno { background: var(--verde); border-color: var(--verde); color: var(--sobre-panel); }
-.btn.lleno:hover { background: var(--verde-2); border-color: var(--verde-2); color: var(--sobre-panel); }
+.btn.lleno { background: var(--verde); border-color: var(--verde); color: var(--sobre-verde); }
+.btn.lleno:hover { background: var(--verde-2); border-color: var(--verde-2); color: var(--sobre-verde); }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
-.btn[aria-pressed="true"] { background: var(--verde); border-color: var(--verde); color: var(--sobre-panel); }
+.btn[aria-pressed="true"] { background: var(--verde); border-color: var(--verde); color: var(--sobre-verde); }
 
 /* ------------------------------------------------------------ chips y referencias */
 
@@ -361,11 +418,11 @@ body.en-portada #view { padding-top: 0; }
   font-family: var(--f-mono);
   text-transform: uppercase;
 }
-.chip:hover { background: var(--verde); border-color: var(--verde); color: var(--sobre-panel); }
+.chip:hover { background: var(--verde); border-color: var(--verde); color: var(--sobre-verde); }
 .chip-mini { font-size: .68rem; padding: .1rem .45rem; color: var(--crema-2); border-color: var(--filete); background: none; }
 .chip-parte { color: var(--crema-2); border-color: var(--filete); letter-spacing: 0; font-size: .95rem; white-space: normal; text-transform: none; font-family: var(--f-texto); }
 .chip-estudio { color: var(--azul); border-color: color-mix(in srgb, var(--azul) 35%, transparent); }
-.chip-estudio:hover { background: var(--azul); color: var(--sobre-panel); border-color: var(--azul); }
+.chip-estudio:hover { background: var(--azul); color: var(--sobre-verde); border-color: var(--azul); }
 .chip-fig { color: var(--azul); border-style: dashed; border-color: color-mix(in srgb, var(--azul) 45%, transparent); }
 .chip-caja { color: var(--menta-texto); border-color: var(--linea); }
 .chip-caja:hover { background: var(--menta); color: var(--sobre-panel); border-color: var(--menta); }
@@ -455,20 +512,37 @@ body.en-portada #colofon { border-top: none; }
 
 /* ------------------------------------------------------------ pantallas medianas y chicas */
 
-@media (max-width: 1080px) {
+/* La cabecera se va aligerando: primero la línea corrida, luego el nombre
+   del botón de sonido, luego el de la marca (queda el emblema) y, al final,
+   las pestañas (queda el Índice). pruebas/navegador.cjs la mide de 1440 a
+   360 px. */
+@media (max-width: 1360px) {
   .cab-corrida { display: none; }
   .cab-nav { margin-left: auto; }
 }
-@media (max-width: 860px) {
+@media (max-width: 1280px) {
+  .cab-sonido-txt { display: none; }
+}
+@media (max-width: 1180px) and (min-width: 961px) {
+  .cab-marca-txt { display: none; }
+}
+@media (max-width: 960px) {
   .cab-nav { display: none; }
   .cab-indice { margin-left: auto; }
+}
+@media (max-width: 860px) {
   .indice-cols { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .cab-marca-pre { display: none; }
+}
+@media (max-width: 430px) {
+  .cab-marca-sub { display: none; }
 }
 @media (max-width: 420px) {
   #cabecera { gap: .7rem; }
   .cab-marca { flex: 0 1 auto; min-width: 0; gap: .45rem; }
   .cab-marca-txt { letter-spacing: .07em; overflow: hidden; text-overflow: ellipsis; }
-  .cab-marca-txt .cab-marca-sub { display: none; }
   #view { padding-top: 1.6rem; }
   .h-seccion { font-size: 1.4rem; flex-wrap: wrap; gap: .1rem .6rem; }
 }

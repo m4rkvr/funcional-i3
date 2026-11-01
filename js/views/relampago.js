@@ -18,6 +18,7 @@ import { md, mdInline, tipografiar } from '../math.js';
 import { RELAMPAGO, DEMOSTRACIONES, CHECKLIST } from '../../content/guia.js';
 import { titular, resaltar } from './comun.js';
 import { icono } from './ornamentos.js';
+import * as ui from '../sonido/interfaz.js';
 
 /* Las respuestas de la ronda: número → 'V' | 'F'. Solo en memoria. */
 const resp = new Map();
@@ -114,10 +115,12 @@ export function vistaRelampago(host, ancla, params = {}) {
     if (!b) return;
     const n = Number(b.closest('.rl-item').dataset.n);
     resp.set(n, b.dataset.r);
+    if (RELAMPAGO[n - 1] && RELAMPAGO[n - 1].v === b.dataset.r) ui.bien(); else ui.mal();
     repintar(n);
   });
   const todas = host.querySelector('.rl-todas');
   if (todas) todas.addEventListener('click', () => {
+    ui.abrir();
     host.querySelectorAll('.rl-por').forEach(p => { p.hidden = false; });
     host.querySelectorAll('.rl-item').forEach(li => {
       const q = RELAMPAGO[Number(li.dataset.n) - 1];
@@ -126,18 +129,26 @@ export function vistaRelampago(host, ancla, params = {}) {
   });
   const limpiar = host.querySelector('.rl-limpiar');
   if (limpiar) limpiar.addEventListener('click', () => {
+    ui.barajar();
     resp.clear();
     vistaRelampago(host, null, params);
   });
   const comenzar = host.querySelector('.rl-comenzar');
-  if (comenzar) comenzar.addEventListener('click', () => router.navegar(`/relampago?t0=${Date.now()}`, true));
+  if (comenzar) comenzar.addEventListener('click', () => {
+    ui.comenzar();
+    router.navegar(`/relampago?t0=${Date.now()}`, true);
+  });
   const rel = host.querySelector('.rl-reloj');
   if (rel) {
+    /* La alarma suena al vencer con la página abierta, no al recargar ya vencido. */
+    let vencido = null;
     const tic = () => {
       if (!rel.isConnected) { clearInterval(id); return; }
       const resta = 20 * 60 - (Date.now() - t0) / 1000;
       rel.textContent = resta >= 0 ? reloj(resta) : 'tiempo';
       rel.classList.toggle('vencido', resta < 0);
+      if (vencido === false && resta < 0) ui.alarma();
+      vencido = resta < 0;
     };
     const id = setInterval(tic, 1000);
     tic();
@@ -148,6 +159,15 @@ export function vistaRelampago(host, ancla, params = {}) {
     const on = dm.classList.toggle('tapado');
     tapar.setAttribute('aria-pressed', String(on));
     tapar.textContent = on ? 'Destapar' : 'Tapar';
+    ui.tapar(on);
+  });
+  /* El checklist: cada casilla, un interruptor; la última, un logro. */
+  const ck = host.querySelector('.ck-lista');
+  if (ck) ck.addEventListener('change', ev => {
+    const c = ev.target;
+    if (!c || !c.classList || !c.classList.contains('ck-in')) return;
+    const todas = Array.from(ck.querySelectorAll('.ck-in'));
+    if (c.checked && todas.every(x => x.checked)) ui.logro(); else ui.interruptor(c.checked);
   });
 
   tipografiar([host]).then(() => { if (ancla) resaltar(host, ancla); });

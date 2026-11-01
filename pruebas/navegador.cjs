@@ -16,7 +16,16 @@
 
    Y unas cuantas cosas de comportamiento: las tres fuentes cargan, el
    cronómetro de un simulacro sobrevive a una recarga, el frente del Anki
-   no delata la respuesta, el buscador de «Si piden» filtra.
+   no delata la respuesta, el buscador de «Si piden» filtra, y la cabecera
+   cabe a cualquier ancho, de 1440 a 360 px.
+
+   Y el SONIDO, que aquí no se puede oír pero sí comprobar: nada existe
+   antes del primer gesto; el primer gesto despierta el audio y el
+   ambiente; el botón pasa por Sonido → Efectos → Silencio (y la tecla S);
+   al usar la página de verdad —clics, Anki, índice, tema, relámpago, un
+   desplegable, una figura— suena lo que tiene que sonar (sonados()); y
+   los niveles, renderizados sin altavoces con sonido/medir.js: nada
+   recorta, el ambiente cae donde debe y cada efecto sobresale de él.
 
      node pruebas/navegador.cjs            (o bash pruebas/probar.sh)
      node pruebas/navegador.cjs --rapido   (sin el recorrido a 390 px)
@@ -246,6 +255,122 @@ const RUTAS = [
   const corr = await page.evaluate(() => document.querySelector('#q-1').className);
   if (!/es-bien/.test(corr)) falla('el test relámpago no corrige la 1 (es verdadera): ' + corr);
 
+  /* la cabecera cabe a cualquier ancho (de 861 a 1055 px desbordaba) */
+  await ir('#/materia/3-2');
+  for (const w of [1440, 1366, 1300, 1280, 1200, 1100, 1024, 960, 900, 800, 700, 600, 480, 420, 390, 360]) {
+    await page.setViewportSize({ width: w, height: 900 });
+    await page.waitForTimeout(60);
+    const r = await page.evaluate(() => ({ doc: document.documentElement.scrollWidth, cab: document.getElementById('cabecera').scrollWidth }));
+    if (r.doc > w || r.cab > w) falla(`a ${w} px la cabecera no cabe: mide ${Math.max(r.doc, r.cab)} px`);
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
+
+  /* 5 · el sonido */
+  const sonido = { medidos: 0, ambiente: null, rango: '' };
+  {
+    /* `ir` cambia solo el hash (el documento sigue, con el audio que despertaron los clics
+       de arriba): para ver lo que pasa antes del primer gesto hace falta recargar. */
+    await ir('#/');
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(400);
+    const estado = () => page.evaluate(async () => {
+      const M = await import('/js/sonido/motor.js'), A = await import('/js/sonido/ambiente.js');
+      const b = document.getElementById('sonidoBtn');
+      return {
+        ctx: M.contexto() ? M.contexto().state : null, vivo: M.vivo(), ambiente: !!A.estadoAmbiente(),
+        txt: b.querySelector('.cab-sonido-txt').textContent, mudo: b.classList.contains('mudo'), sin: b.classList.contains('sin-ambiente')
+      };
+    });
+    let e = await estado();
+    if (e.ctx !== null) falla('el audio existe antes del primer gesto');
+    await page.click('.po-sub');                         // un gesto cualquiera, sin navegar
+    await page.waitForTimeout(250);
+    e = await estado();
+    if (e.ctx !== 'running') falla(`el primer gesto no despierta el audio (${e.ctx})`);
+    if (!e.ambiente) falla('el primer gesto no arranca el ambiente');
+    if (e.txt !== 'Sonido') falla(`el botón empieza en «${e.txt}» y no en «Sonido»`);
+    const esperar = [['Efectos', x => !x.ambiente && x.vivo && x.sin], ['Silencio', x => !x.vivo && x.mudo], ['Sonido', x => x.ambiente && x.vivo && !x.mudo && !x.sin]];
+    for (const via of ['clic', 'tecla']) {
+      for (const [txt, ok] of esperar) {
+        if (via === 'clic') await page.click('#sonidoBtn'); else await page.keyboard.press('s');
+        await page.waitForTimeout(120);
+        e = await estado();
+        if (e.txt !== txt || !ok(e)) falla(`con ${via === 'clic' ? 'el botón' : 'la tecla S'}, «${txt}» no queda bien: ${JSON.stringify(e)}`);
+      }
+    }
+
+    /* usar la página de verdad, y mirar qué sonó */
+    await page.evaluate(async () => (await import('/js/sonido/interfaz.js')).olvidar());
+    await page.hover('.cab-nav a[href="#/materia"]');
+    await page.hover('.cab-nav a[href="#/formulario"]');
+    await page.click('.cab-nav a[href="#/anki"]');
+    await page.waitForSelector('.anki-voltear');
+    await page.click('.anki-voltear');
+    await page.click('.anki-sabia');
+    await page.click('.anki-voltear');
+    await page.click('.anki-otra');
+    await page.click('#botonIndice');
+    await page.waitForTimeout(150);
+    await page.keyboard.press('Escape');
+    await page.click('#botonTema');
+    await page.click('#botonTema');
+    await page.evaluate(() => { location.hash = '#/relampago'; });
+    await page.waitForSelector('#q-2 .rl-b');
+    const mala = await page.evaluate(async () => ((await import('/content/guia.js')).RELAMPAGO[1].v === 'V' ? 'F' : 'V'));
+    await page.click('#q-1 .rl-b[data-r="V"]');
+    await page.click(`#q-2 .rl-b[data-r="${mala}"]`);
+    await page.click('.dm-tapar');
+    await page.evaluate(() => { location.hash = '#/materia/3-3'; });
+    await page.waitForSelector('#view details > summary');
+    await page.locator('#view details > summary').first().click();
+    const conPlay = await page.evaluate(async () => {
+      for (const el of document.querySelectorAll('[data-fig]')) {
+        el.scrollIntoView({ block: 'center' });
+        for (let k = 0; k < 30 && !el.querySelector('.fg-svg [data-dib] *'); k++) await new Promise(r => setTimeout(r, 100));
+        if (el.querySelector('.fg-play') && el.querySelector('.fg-rango')) return el.dataset.fig;
+      }
+      return null;
+    });
+    if (!conPlay) falla('no hay en §3.3 una figura con reproducción y deslizador para probar su sonido');
+    else {
+      const fig = `[data-fig="${conPlay}"]`;
+      await page.click(`${fig} .fg-play`);
+      await page.waitForTimeout(150);
+      await page.click(`${fig} .fg-play`);
+      await page.locator(`${fig} .fg-rango`).first().focus();
+      await page.keyboard.press('End');
+      await page.keyboard.press('Home');
+    }
+    await page.waitForTimeout(200);
+    const reg = await page.evaluate(async () => (await import('/js/sonido/interfaz.js')).sonados());
+    for (const n of ['tic', 'clic', 'navegar', 'voltear', 'bien', 'mal', 'abrir', 'cerrar', 'tema', 'tapar', 'reproducir', 'pausa', 'deslizar']) {
+      if (!reg[n]) falla(`al usar la página no sonó «${n}» (sonaron: ${Object.keys(reg).join(', ')})`);
+    }
+
+    /* los niveles, sin altavoces */
+    const med = await page.evaluate(async () => {
+      const m = await import('/js/sonido/medir.js');
+      const g = await m.medirSonido();
+      const c = await m.medirCadaUno(g.bandas);
+      return { pico: g.pico, recortes: g.recortes, ambienteRms: g.ambienteRms, c };
+    });
+    if (med.recortes) falla(`el guion de sonido recorta ${med.recortes} muestras`);
+    if (med.pico > -6) falla(`el guion de sonido pica en ${med.pico} dBFS (el limitador empieza en −6)`);
+    if (!(med.ambienteRms >= -38 && med.ambienteRms <= -29)) falla(`el ambiente suena a ${med.ambienteRms} dBFS RMS (se espera entre −38 y −29)`);
+    const filas = Object.entries(med.c);
+    for (const [n, v] of filas) {
+      if (v.recortes || v.pico > -10) falla(`«${n}» pica en ${v.pico} dBFS`);
+      if (!(v.sobresale >= 3)) falla(`«${n}» no sobresale del ambiente: ${v.sobresale} dB en ${v.banda} Hz`);
+    }
+    const orden = filas.sort((a, b) => a[1].sobresale - b[1].sobresale);
+    if (orden.length && orden[orden.length - 1][0] !== 'alarma') falla(`lo que más se oye es «${orden[orden.length - 1][0]}» y no la alarma`);
+    if (med.c.tic && med.c.clic && med.c.tic.sobresale > med.c.clic.sobresale) falla('pasar el ratón suena más que un clic');
+    sonido.medidos = filas.length;
+    sonido.ambiente = med.ambienteRms;
+    sonido.rango = orden.length ? `${orden[0][0]} +${orden[0][1].sobresale} … ${orden[orden.length - 1][0]} +${orden[orden.length - 1][1].sobresale} dB` : '';
+    if (errores.length) falla(`el sonido deja errores de consola: ${errores.slice(0, 3).join(' | ')}`);
+  }
+
   /* 4 · nada desborda a 390 px, con todo desplegado */
   if (!RAPIDO) {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -268,6 +393,7 @@ const RUTAS = [
   await browser.close();
   servidor.kill();
   console.log(`navegador: ${RUTAS.length} rutas, ${enlaces.size} enlaces internos en ${grupos.size + sueltos.length} páginas, ${figuras} figuras${RAPIDO ? '' : ', y a 390 px'}`);
+  console.log(`          sonido: ${sonido.medidos} efectos medidos sobre un ambiente de ${sonido.ambiente} dBFS RMS; sobresalen de ${sonido.rango}`);
   fallos.forEach(f => console.log('  FALLO', f));
   console.log(fallos.length ? `${fallos.length} FALLOS` : 'OK');
   process.exit(fallos.length ? 1 : 0);

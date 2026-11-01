@@ -22,6 +22,7 @@ import { SECCIONES } from '../../content/index.js';
 import { chipsMateria } from './bloques.js';
 import { noEncontrado, resaltar, titular } from './comun.js';
 import { item, anclaGol, hrefGol, compactoDe } from './items.js';
+import * as ui from '../sonido/interfaz.js';
 
 const TEMAS_H = SECCIONES.map(s => s.num);
 
@@ -267,6 +268,7 @@ export function vistaGrupo(host, id, ancla) {
   if (goles && tapar) tapar.addEventListener('click', () => {
     const tapado = goles.classList.toggle('tapado');
     tapar.setAttribute('aria-pressed', String(tapado));
+    ui.tapar(tapado);
     tapar.textContent = tapado ? 'Destapar todo' : 'Tapar';
     host.querySelectorAll('.gol').forEach(c => c.classList.remove('destapada'));
     botones().forEach(b => { b.setAttribute('aria-expanded', 'false'); b.textContent = 'Destapar'; });
@@ -276,6 +278,7 @@ export function vistaGrupo(host, id, ancla) {
     if (!tarjeta) return;
     const abierta = tarjeta.classList.toggle('destapada');
     b.setAttribute('aria-expanded', String(abierta));
+    ui.tapar(!abierta);
     b.textContent = abierta ? 'Tapar' : 'Destapar';
   }));
 

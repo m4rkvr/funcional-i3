@@ -31,7 +31,7 @@
 <header id="cabecera">
   <a class="cab-marca" href="#/" aria-label="Portada">
     <span id="cabEmblema"></span>
-    <span class="cab-marca-txt">Análisis Funcional <span class="cab-marca-sub">· I3</span></span>
+    <span class="cab-marca-txt"><span class="cab-marca-pre">Análisis </span>Funcional <span class="cab-marca-sub">· I3</span></span>
   </a>
   <span class="cab-corrida" id="corrida" aria-hidden="true"></span>
   <nav class="cab-nav" aria-label="Secciones">
@@ -43,6 +43,13 @@
     <a href="#/anki" data-pestana="anki">Anki</a>
   </nav>
   <button id="botonIndice" class="cab-boton cab-indice" type="button" aria-expanded="false" aria-controls="indice" title="Índice (i)">Índice</button>
+  <div class="cab-sonido">
+    <button id="sonidoBtn" class="cab-boton cab-sonido-btn" type="button" aria-label="Sonido: ambiente y efectos. Pulsa para dejar solo los efectos (S)" title="Sonido: ambiente y efectos. Pulsa para dejar solo los efectos (S)">
+      <span class="barras" aria-hidden="true"><i class="barra"></i><i class="barra"></i><i class="barra"></i><i class="barra"></i></span>
+      <span class="cab-sonido-txt">Sonido</span>
+    </button>
+    <label class="cab-volumen"><span class="cab-volumen-etq">Volumen</span><input id="volumen" type="range" min="0" max="100" value="70"></label>
+  </div>
   <button id="botonTema" class="cab-boton cab-tema" type="button" aria-label="Cambiar a la versión clara" title="Oscuro o claro"></button>
 </header>
 
@@ -55,6 +62,7 @@
     <span id="colofonEmblema"></span>
     <p class="colofon-txt">Compuesto en Space Grotesk, Space Mono y Righteous. Lo del apunte del profesor va en crema; lo que añadimos, en <span class="marca-estudio">azul</span>; lo que falla, en rosa.</p>
     <p class="colofon-txt">Nada se guarda en el navegador: lo único que sobrevive a una recarga es la dirección.</p>
+    <p class="colofon-txt">El sonido se sintetiza en el momento, sin archivos, en Re dórico; el botón de arriba (o la tecla S) lo deja en solo efectos o en silencio.</p>
   </div>
 </footer>
 
